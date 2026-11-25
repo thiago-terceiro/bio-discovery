@@ -1,0 +1,34 @@
+# BioDiscovery
+
+> Open-source, AI-assisted biomedical research platform for investigating disease mechanisms, prioritising therapeutic targets, and evaluating drug-repurposing hypotheses. Initial disease focus: Multiple Sclerosis (MS).
+
+## Current Status
+
+- **Phase:** Phase 0 — Project Foundation
+- **Active / Latest Ticket:** `BIO-001` (Repository and project foundations)
+- **Not Yet Implemented:** Scientific algorithms, dataset suitability assessments (`BIO-003`, `BIO-004`), architecture specification (`BIO-005`), backend Python packages/services, frontend React application (Phase 6), and external API integrations.
+
+## Mandatory Scientific & Engineering Rules
+
+1. **One ticket at a time:** Execute sequentially (`BIO-001` -> `BIO-002` -> ...). Never implement future tickets prematurely.
+2. **Scientific integrity:** Never fabricate biomedical facts, dataset properties, citations, or experimental results. Never claim any compound treats or cures a disease. Distinguish correlation from causation.
+3. **Dataset discipline:** Candidate datasets (`GSE138614`, `GSE279181`) must be formally assessed in `BIO-003` and `BIO-004` before adoption. Never silently replace datasets.
+4. **No large data or secrets in Git:** Never commit `.env`, API keys, or raw/processed bioinformatics matrices (`*.fastq*`, `*.h5ad`, `*.parquet`, `*.soft.gz`, etc.).
+5. **Reproducibility:** Record dataset IDs, versions/retrieval dates, checksums, metadata, software/model versions, parameters, and timestamps for every computational run.
+6. **Tooling standards:** Python (`uv`, `pyproject.toml`, strict typing, Ruff, Pytest); Frontend (`pnpm` / `pnpm.cmd` on Windows, Biome, strict TypeScript, React, Vite, WCAG 2.1/2.2 Level AAA, i18n `en`/`pt-BR`/`es`, Playwright + `@axe-core/playwright`, Storybook, Vitest).
+
+## Repository Map
+
+- `README.md`: Project overview, structure, stack, local setup, and status.
+- `docs/project-management/project-status.md`: Current phase, exit gates, open decisions, and risks.
+- `docs/project-management/roadmap.md`: Phases 0–6 (`BIO-001` through `BIO-039`).
+- `docs/conventions/development-conventions.md`: Git discipline, ticket reporting, coding, and documentation rules.
+- `docs/conventions/licence-proposal.md`: Initial licensing proposal pending owner approval.
+- `docs/limitations/scientific-limitations.md`: Baseline scientific and methodological limitations.
+- `docs/engineering-decisions/engineering-decision-journal.md`: Architectural and engineering decision log.
+- `docs/journals/scientific-research-journal.md`: Hypotheses, methods, observations, and contradictions (separate from engineering/learning).
+- `docs/journals/learning-journal.md`: Conceptual explanations and 6-point method notes.
+- `backend/`: Planned FastAPI modular monolith (`api`, `core`, `datasets`, `analysis`, `pathways`, `targets`, `compounds`, `literature`, `reports`, `database`, `schemas`, `tests`).
+- `frontend/`: Planned React + TypeScript + Vite web application.
+- `research/multiple-sclerosis/`: MS-specific datasets, questions, experiments, findings, and reports.
+- `data/`: Local-only data directories (`raw`, `interim`, `processed`, `external`), gitignored.
