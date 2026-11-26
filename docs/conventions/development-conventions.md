@@ -44,25 +44,27 @@ After implementing any ticket, report:
 
 ---
 
-## 4. Technology & Tooling Standards
+## 4. Proposed Technology & Tooling Standards (Pending `BIO-005` Review)
+
+The Master Project Plan sets the baseline stack direction, while specific tooling (`uv`, Ruff, `pnpm`, Biome), accessibility conformance target, localisation scope, and frontend testing tools (Playwright, Storybook, Vitest) are **proposed defaults to be confirmed in `BIO-005` / Phase 6**.
 
 ### Backend (Python)
 
-- **Package management:** `uv` with `pyproject.toml`.
-- **Linting & formatting:** Ruff.
-- **Typing:** Strict type annotations for function signatures, schemas, and domain boundaries.
-- **Testing:** `pytest`. Scientific computation modules must be runnable and testable independently of HTTP endpoints and the frontend.
-- **Statistics & Bioinformatics:** Prefer established, peer-reviewed libraries (Statsmodels, SciPy, Biopython, Scanpy/AnnData, GSEApy, R/DESeq2) over ad-hoc implementations.
+- **Proposed package management:** `uv` with `pyproject.toml` (pending `BIO-005`).
+- **Proposed linting & formatting:** Ruff (pending `BIO-005`).
+- **Proposed typing:** Strict type annotations for function signatures, schemas, and domain boundaries.
+- **Testing (confirmed baseline):** `pytest`. Scientific computation modules must be runnable and testable independently of HTTP endpoints and the frontend.
+- **Statistics & Bioinformatics (confirmed baseline):** Prefer established, peer-reviewed libraries (Statsmodels, SciPy, Biopython, Scanpy/AnnData, GSEApy, R/DESeq2) over ad-hoc implementations.
 
 ### Frontend (TypeScript & React, Phase 6+)
 
-- **Package management:** `pnpm`.
-  - *Windows PowerShell note:* On systems where PowerShell script execution policy blocks `pnpm.ps1`, run `pnpm.cmd` instead.
-- **Language:** Strict TypeScript (`.ts` / `.tsx`) only—no plain `.js`/`.jsx` application code.
-- **Linter & formatter:** Biome (`@biomejs/biome`).
-- **Accessibility:** WCAG 2.1/2.2 Level AAA (`>= 7.0:1` normal text contrast, `44x44px` minimum interactive targets, WCAG 2.5.3 Label in Name, full keyboard operability, 0 automated Axe violations).
-- **Internationalization (i18n):** Full support for `en`, `pt-BR`, and `es` without hardcoded UI strings.
-- **Testing:** Playwright + `@axe-core/playwright`, Storybook + `@storybook/addon-a11y`, and Vitest.
+- **Proposed package management:** `pnpm` (pending `BIO-005` / Phase 6).
+  - *Windows PowerShell note:* On systems where PowerShell script execution policy blocks `pnpm.ps1`, check whether `pnpm.cmd` works in your environment (present locally, not yet verified for installs in Phase 0).
+- **Language (baseline):** TypeScript (proposed strict `.ts` / `.tsx` only—no plain `.js`/`.jsx` application code).
+- **Proposed linter & formatter:** Biome (`@biomejs/biome`, pending `BIO-005` / Phase 6).
+- **Proposed accessibility target (pending confirmation):** WCAG 2.1/2.2 Level AAA (`>= 7.0:1` normal text contrast, `44x44px` minimum interactive targets, WCAG 2.5.3 Label in Name, full keyboard operability, 0 automated Axe violations).
+- **Proposed localisation scope (pending confirmation):** `en`, `pt-BR`, and `es` without hardcoded UI strings.
+- **Proposed testing tools (pending confirmation):** Playwright + `@axe-core/playwright`, Storybook + `@storybook/addon-a11y`, and Vitest.
 
 ---
 

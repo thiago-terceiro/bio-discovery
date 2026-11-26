@@ -23,10 +23,12 @@ The backend is designed as a single **modular monolith** in Python + FastAPI—n
 | `app/schemas/` | Shared Pydantic API and domain contracts |
 | `tests/` | Pytest unit, statistical, and integration tests |
 
-## Tooling & Engineering Standards
+## Proposed Tooling & Engineering Standards (Pending `BIO-005`)
 
-- **Package manager:** `uv` with `pyproject.toml`
-- **Linting & formatting:** Ruff
-- **Typing:** Strict Python type annotations (`mypy` / `pyright` compatible)
-- **Testing:** `pytest` (scientific workflows must be independently testable without the frontend)
-- **Scientific computing:** NumPy, Pandas, SciPy, Statsmodels, Biopython, Scanpy, AnnData, GSEApy, NetworkX, RDKit, and R/DESeq2 where appropriate
+Python, FastAPI, Pydantic, SQLAlchemy, and Pytest reflect the Master Project Plan direction; specific tooling choices below (`uv`, Ruff, type-checker setup) are **proposed defaults pending `BIO-005` review**.
+
+- **Proposed package manager:** `uv` with `pyproject.toml`
+- **Proposed linting & formatting:** Ruff
+- **Proposed typing:** Strict Python type annotations (`mypy` / `pyright` compatible)
+- **Testing (confirmed baseline):** `pytest` (scientific workflows must be independently testable without the frontend)
+- **Scientific computing (confirmed baseline):** NumPy, Pandas, SciPy, Statsmodels, Biopython, Scanpy, AnnData, GSEApy, NetworkX, RDKit, and R/DESeq2 where appropriate

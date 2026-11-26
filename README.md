@@ -69,24 +69,26 @@ bio-discovery/
 
 ## Planned Technology Stack
 
-| Layer | Planned Technologies |
+The baseline stack reflects the Master Project Plan; specific developer tooling, linting, accessibility targets, localisation scope, and frontend testing defaults are **proposed** and remain **pending `BIO-005` review** (and Phase 6 confirmation for frontend):
+
+| Layer | Baseline Stack & Proposed Defaults |
 | :--- | :--- |
-| **Backend** | Python 3.12+, `uv`, FastAPI, Pydantic, SQLAlchemy, Pytest, Ruff |
-| **Scientific & Bioinformatics** | NumPy, Pandas, SciPy, Statsmodels, Biopython, Scanpy, AnnData, GSEApy, R/DESeq2, RDKit, NetworkX |
-| **ML (Baseline First)** | Scikit-learn, classical statistics, clustering, similarity analysis (PyTorch only later if justified) |
-| **Frontend** | React, TypeScript (strict), Vite, `pnpm`, Biome, shadcn/ui (custom WCAG AAA design system), TanStack Query, Plotly, Playwright + `@axe-core/playwright`, Storybook, Vitest |
-| **Persistence & Infra** | PostgreSQL, Parquet, HDF5, local filesystem/object storage, Docker & Docker Compose, GitHub Actions |
+| **Backend** | **Baseline:** Python, FastAPI, Pydantic, SQLAlchemy, Pytest · **Proposed tooling (pending `BIO-005`):** `uv`, Ruff |
+| **Scientific & Bioinformatics** | **Baseline:** NumPy, Pandas, SciPy, Statsmodels, Biopython, Scanpy, AnnData, GSEApy, R/DESeq2, RDKit, NetworkX |
+| **ML (Baseline First)** | **Baseline:** Scikit-learn, classical statistics, clustering, similarity analysis (PyTorch only later if justified) |
+| **Frontend** | **Baseline (Phase 6):** React, TypeScript, Vite, shadcn/ui, TanStack Query, Plotly · **Proposed defaults (pending `BIO-005` / Phase 6):** `pnpm`, Biome, custom WCAG AAA design system, Playwright + `@axe-core/playwright`, Storybook, Vitest |
+| **Persistence & Infra** | **Baseline:** PostgreSQL, Parquet, HDF5, local filesystem/object storage, Docker & Docker Compose, GitHub Actions |
 
 ---
 
 ## Local Development Instructions
 
-### Prerequisites (Verified Baseline)
+### Prerequisites (Local Baseline — Exact Minimums Pending `BIO-005`)
 
-- **Git** (`2.56+`)
-- **Python** (`3.12+`) and **`uv`**
-- **Node.js** (`24+`) and **`pnpm`** (for Phase 6 frontend work)
-- *Windows PowerShell note:* If `pnpm` fails with an execution policy error on `pnpm.ps1`, invoke `pnpm.cmd` instead.
+- **Git** (observed locally: `2.56`)
+- **Python** (observed locally: `3.12`) and proposed package manager **`uv`** (pending `BIO-005`)
+- **Node.js** (observed locally: `24`) and proposed package manager **`pnpm`** (planned for Phase 6 frontend work; pending `BIO-005`)
+- *Windows PowerShell note:* If PowerShell execution policy blocks `pnpm.ps1`, `pnpm.cmd` may be used instead (present locally, not yet verified for package installs in Phase 0).
 
 ### Setup Steps (Phase 0)
 

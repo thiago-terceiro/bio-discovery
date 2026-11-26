@@ -15,7 +15,7 @@
 3. **Dataset discipline:** Candidate datasets (`GSE138614`, `GSE279181`) must be formally assessed in `BIO-003` and `BIO-004` before adoption. Never silently replace datasets.
 4. **No large data or secrets in Git:** Never commit `.env`, API keys, or raw/processed bioinformatics matrices (`*.fastq*`, `*.h5ad`, `*.parquet`, `*.soft.gz`, etc.).
 5. **Reproducibility:** Record dataset IDs, versions/retrieval dates, checksums, metadata, software/model versions, parameters, and timestamps for every computational run.
-6. **Tooling standards:** Python (`uv`, `pyproject.toml`, strict typing, Ruff, Pytest); Frontend (`pnpm` / `pnpm.cmd` on Windows, Biome, strict TypeScript, React, Vite, WCAG 2.1/2.2 Level AAA, i18n `en`/`pt-BR`/`es`, Playwright + `@axe-core/playwright`, Storybook, Vitest).
+6. **Proposed tooling defaults (pending `BIO-005` / Phase 6 confirmation):** Python (`uv`, `pyproject.toml`, strict typing, Ruff, Pytest); Frontend (`pnpm`, Biome, strict TypeScript, React, Vite, proposed accessibility target, proposed localisation scope, and proposed Playwright/Storybook/Vitest testing stack).
 
 ## Repository Map
 

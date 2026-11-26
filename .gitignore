@@ -6,7 +6,16 @@
 *.key
 *.p12
 *credentials*.json
-*secret*
+*credentials*.yaml
+*credentials*.yml
+secrets.json
+secrets.yaml
+secrets.yml
+secrets.toml
+.secrets
+.secrets.*
+*.secret
+*.secrets
 
 # === Local Scientific Data Directories ===
 # Preserve directory structure and documentation only; never commit raw or large datasets.
@@ -66,6 +75,18 @@ data/cache/
 *.sdf
 *.mol2
 
+# === Generated Model Artifacts ===
+# Ignored globally to prevent accidental commits of serialized models/weights.
+# For small, vetted test fixtures or documented examples, add an explicit path
+# negation (e.g., `!backend/tests/fixtures/example.pkl`) or use `git add -f`.
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.onnx
+*.safetensors
+*.ckpt
+
 # === Python ===
 __pycache__/
 *.py[cod]
@@ -75,6 +96,7 @@ venv/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.cache/
 dist/
 build/
 *.egg-info/

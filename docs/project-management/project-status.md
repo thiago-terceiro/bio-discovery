@@ -24,4 +24,5 @@
 
 1. **Licence Approval (BIO-001):** Binding `LICENSE` file awaits owner review of `docs/conventions/licence-proposal.md` (proposed: Apache-2.0 + CC-BY-4.0).
 2. **Dataset Suitability Unverified:** Neither `GSE138614` nor `GSE279181` has been inspected yet. Suitability, metadata completeness, sample counts, and confounders must be established in `BIO-003` and `BIO-004` before any pipeline coding.
-3. **Environment Note:** On Windows PowerShell, `pnpm.ps1` is blocked by execution policy (`pnpm.cmd` is available when Phase 6 frontend setup begins).
+3. **Environment Note:** On Windows PowerShell, `pnpm.ps1` is blocked by execution policy; `pnpm.cmd` is present locally, though package execution has not been verified in Phase 0.
+4. **Tooling & Architecture Confirmation (`BIO-005`):** Proposed tooling defaults (`uv`, Ruff, `pnpm`, Biome, frontend testing/Storybook, accessibility conformance target, localisation scope) and `EDJ-001` remain `Proposed` pending review and `BIO-005` confirmation.

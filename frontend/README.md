@@ -21,12 +21,14 @@ frontend/src/
   types/                  # Strict TypeScript domain contracts
 ```
 
-## Tooling & Quality Standards
+## Proposed Tooling & Quality Standards (Pending `BIO-005` / Phase 6 Review)
 
-- **Package manager:** `pnpm` (on Windows PowerShell if `.ps1` execution is restricted, use `pnpm.cmd`)
-- **Language:** Strict TypeScript (`.ts` / `.tsx` only)
-- **Linter & formatter:** Biome (`@biomejs/biome`)
-- **Core UI stack:** React, Vite, TanStack Query, Plotly, shadcn/ui + dedicated internal design system tokens
-- **Accessibility:** Mandatory WCAG 2.1/2.2 Level AAA (`>= 7.0:1` normal text contrast, `44x44px` minimum touch targets, WCAG 2.5.3 Label in Name, full keyboard navigation)
-- **Internationalization (i18n):** English (`en`), Portuguese - Brazil (`pt-BR`), and Spanish (`es`)
-- **Testing:** Playwright + `@axe-core/playwright` (E2E & a11y), Storybook + `@storybook/addon-a11y` (component isolation), Vitest (unit tests)
+React, TypeScript, Vite, shadcn/ui, TanStack Query, and Plotly reflect the Master Project Plan direction; specific tooling (`pnpm`, Biome), design-system details, accessibility conformance target, localisation scope, and testing libraries (Playwright, Storybook, Vitest) are **proposed defaults pending confirmation in `BIO-005` / Phase 6**.
+
+- **Proposed package manager:** `pnpm` (on Windows PowerShell if `.ps1` execution is restricted, `pnpm.cmd` is present locally, though not yet verified for package installs in Phase 0)
+- **Language (baseline):** TypeScript (proposed strict `.ts` / `.tsx` only)
+- **Proposed linter & formatter:** Biome (`@biomejs/biome`)
+- **Core UI stack (baseline):** React, Vite, TanStack Query, Plotly, shadcn/ui (with proposed internal design system tokens)
+- **Proposed accessibility target (pending confirmation):** WCAG 2.1/2.2 Level AAA (`>= 7.0:1` normal text contrast, `44x44px` minimum touch targets, WCAG 2.5.3 Label in Name, full keyboard navigation)
+- **Proposed localisation scope (pending confirmation):** English (`en`), Portuguese - Brazil (`pt-BR`), and Spanish (`es`)
+- **Proposed testing tools (pending confirmation):** Playwright + `@axe-core/playwright` (E2E & a11y), Storybook + `@storybook/addon-a11y` (component isolation), Vitest (unit tests)

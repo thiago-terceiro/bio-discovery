@@ -23,7 +23,7 @@ This journal records significant architectural, infrastructure, and engineering 
 
 - **Date:** 2026-11-25
 - **Ticket:** BIO-001
-- **Status:** Accepted
+- **Status:** Proposed
 - **Context:** BioDiscovery is an incremental (~5h/week) open-source biomedical research platform requiring clear separation of backend computation, frontend UI, documentation, MS research records, and local-only large datasets before scientific work begins.
 - **Decision:**
   1. Initialize a single Git repository on `main` and perform ticket work on scoped feature branches (`feat/bio-XXX-...`).
