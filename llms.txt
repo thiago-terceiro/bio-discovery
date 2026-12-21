@@ -4,31 +4,43 @@
 
 ## Current Status
 
-- **Phase:** Phase 0 — Project Foundation
-- **Active / Latest Ticket:** `BIO-001` (Repository and project foundations)
-- **Not Yet Implemented:** Scientific algorithms, dataset suitability assessments (`BIO-003`, `BIO-004`), architecture specification (`BIO-005`), backend Python packages/services, frontend React application (Phase 6), and external API integrations.
+- **Phase:** Phase 1–2 Complete (Exploratory Transcriptomic Synthesis); preparing `BIO-013` (pending owner scope confirmation)
+- **Completed Tickets:** `BIO-001` through `BIO-012` (including audits `BIO-003.1`, `BIO-005.1`, `BIO-008.1`, `BIO-008.2` [proposal inactive], `BIO-011.1`, and `BIO-012` documentation audit)
+- **Latest Synthesis:** [docs/analysis/bio-012-integrated-evidence-synthesis.md](docs/analysis/bio-012-integrated-evidence-synthesis.md)
+- **Not Yet Started (Intentionally Gated/Deferred):** Independent non-UKMSTB external replication (`BIO-013+`), cell-type-aware snRNA-seq attribution, Phase 3 therapeutic target prioritization, Phase 4 drug repurposing, and Phase 6 web UI / backend API.
+
+## Verified Local Scientific Toolchain
+
+- **Python (`uv` + `.venv`):** Python `3.12` (`pyproject.toml`, `uv.lock`) — `pandas`, `pyarrow`, `numpy`, `scipy`, `httpx`, `pydantic`, `matplotlib`, `anndata`, `scanpy`, `pytest`, `ruff`.
+- **R / Bioconductor (`renv` in `analysis/`):** R `4.6.2` / Bioconductor `3.23` (`analysis/renv.lock`) — `edgeR` (`voomLmFit`), `limma`, `fgsea`, `sva`, `arrow`, `jsonlite`, `testthat`.
+- **Interchange:** File-based Parquet, CSV, and JSON manifests only (no `rpy2`).
+- **Guide:** [docs/engineering/environment-and-reproducibility.md](docs/engineering/environment-and-reproducibility.md)
 
 ## Mandatory Scientific & Engineering Rules
 
-1. **One ticket at a time:** Execute sequentially (`BIO-001` -> `BIO-002` -> ...). Never implement future tickets prematurely.
-2. **Scientific integrity:** Never fabricate biomedical facts, dataset properties, citations, or experimental results. Never claim any compound treats or cures a disease. Distinguish correlation from causation.
-3. **Dataset discipline:** Candidate datasets (`GSE138614`, `GSE279181`) must be formally assessed in `BIO-003` and `BIO-004` before adoption. Never silently replace datasets.
-4. **No large data or secrets in Git:** Never commit `.env`, API keys, or raw/processed bioinformatics matrices (`*.fastq*`, `*.h5ad`, `*.parquet`, `*.soft.gz`, etc.).
-5. **Reproducibility:** Record dataset IDs, versions/retrieval dates, checksums, metadata, software/model versions, parameters, and timestamps for every computational run.
-6. **Proposed tooling defaults (pending `BIO-005` / Phase 6 confirmation):** Python (`uv`, `pyproject.toml`, strict typing, Ruff, Pytest); Frontend (`pnpm`, Biome, strict TypeScript, React, Vite, proposed accessibility target, proposed localisation scope, and proposed Playwright/Storybook/Vitest testing stack).
+1. **One ticket at a time:** Execute sequentially. Do not implement target prioritization, drug repurposing, or UI tickets ahead of the scientific validation gate.
+2. **Exploratory evidence only — no independent replication yet:** Both `GSE138614` (`n = 7` paired PMS bulk donors) and `GSE279181` (`N = 6` non-overlapping spatial MS donors) share UKMSTB biobank provenance. Cross-modality spatial corroboration is descriptive, **not** independent external validation.
+3. **Scientific integrity:** Never fabricate biomedical facts, dataset properties, citations, or experimental results. Never claim any compound treats or cures a disease. Distinguish correlation from causation, and respect `BIO-011.1` superseding rules (`P01`/`P02` `LR > LC` withdrawn; `P06`/`P07` unified as one overlapping signal).
+4. **Inactive governance proposal:** `data/interim/geo/GSE138614/qc-governance-final/gse138614-preprocessing-policy-proposal.v0.1.yaml` remains strictly `activated: false` pending owner approval.
+5. **No large data or secrets in Git:** Never commit `.env`, API keys, raw/interim/processed matrices (`*.fastq*`, `*.h5ad`, `*.parquet`, `*.gmt`, `*.gz`, etc.). Only small JSON provenance manifests are tracked.
+6. **Reproducibility:** Record dataset IDs, versions/retrieval dates, SHA-256 checksums, metadata, software versions, parameters, and timestamps for every computational run.
 
 ## Repository Map
 
-- `README.md`: Project overview, structure, stack, local setup, and status.
-- `docs/project-management/project-status.md`: Current phase, exit gates, open decisions, and risks.
-- `docs/project-management/roadmap.md`: Phases 0–6 (`BIO-001` through `BIO-039`).
-- `docs/conventions/development-conventions.md`: Git discipline, ticket reporting, coding, and documentation rules.
-- `docs/conventions/licence-proposal.md`: Initial licensing proposal pending owner approval.
-- `docs/limitations/scientific-limitations.md`: Baseline scientific and methodological limitations.
-- `docs/engineering-decisions/engineering-decision-journal.md`: Architectural and engineering decision log.
-- `docs/journals/scientific-research-journal.md`: Hypotheses, methods, observations, and contradictions (separate from engineering/learning).
-- `docs/journals/learning-journal.md`: Conceptual explanations and 6-point method notes.
-- `backend/`: Planned FastAPI modular monolith (`api`, `core`, `datasets`, `analysis`, `pathways`, `targets`, `compounds`, `literature`, `reports`, `database`, `schemas`, `tests`).
-- `frontend/`: Planned React + TypeScript + Vite web application.
-- `research/multiple-sclerosis/`: MS-specific datasets, questions, experiments, findings, and reports.
-- `data/`: Local-only data directories (`raw`, `interim`, `processed`, `external`), gitignored.
+- `src/biodiscovery/`: Core Python modules (`environment`, `acquisition`, `gse138614`, `reconciliation`, `qc_governance`, `qc_governance_final`, `bio009_de`, `bio010_enrichment`, `bio011_spatial`).
+- `scripts/`: Runnable CLI scripts for environment verification, acquisition, reconciliation, QC audits, and `BIO-009`–`BIO-011` execution.
+- `tests/`: Pytest unit and validation test suites (`36 passed` as of `BIO-012` checkpoint).
+- `analysis/`: Isolated `renv` R/Bioconductor project (`R/`, `scripts/`, `tests/testthat/`, `renv.lock`).
+- `docs/project-management/`: [roadmap.md](docs/project-management/roadmap.md) and [project-status.md](docs/project-management/project-status.md).
+- `docs/scientific-methodology/`: [initial-ms-research-question.md](docs/scientific-methodology/initial-ms-research-question.md).
+- `docs/datasets/`: Primary assessments, sample inventories, acquisition, reconciliation, and QC governance reports for `GSE138614` and `GSE279181`.
+- `docs/architecture/`: [biomedical-analysis-architecture.md](docs/architecture/biomedical-analysis-architecture.md) and [data-model-and-provenance.md](docs/architecture/data-model-and-provenance.md).
+- `docs/analysis/`: Statistical analysis plan, frozen `BIO-009`/`010`/`011` YAML specifications, reports, `BIO-011.1` confounding audit, and `BIO-012` synthesis + CSV tables (`bio-012/`).
+- `docs/engineering/`: [environment-and-reproducibility.md](docs/engineering/environment-and-reproducibility.md).
+- `docs/conventions/`: Development conventions and licensing proposal (`licence-proposal.md`, pending approval).
+- `docs/limitations/`, `docs/engineering-decisions/`, `docs/journals/`: Baseline limitations, EDJ, Scientific Research Journal, and Learning Journal.
+- `data/raw/geo/GSE138614/acquisition-manifest.json`: Tracked SHA-256 provenance manifest for `GSE138614` (`original/` raw files gitignored).
+- `data/raw/geo/GSE279181/acquisition-manifest.json`: Tracked SHA-256 provenance manifest for `GSE279181` (`original/` `.h5ad` files gitignored).
+- `data/external/genesets/msigdb/2026.2.Hs/geneset-manifest.json`: Tracked SHA-256 provenance manifest for MSigDB `2026.2.Hs` (`*.gmt` files gitignored).
+- `data/interim/`, `data/processed/`: Local-only derived outputs (strictly gitignored).
+- `README.md`: Public project overview.
