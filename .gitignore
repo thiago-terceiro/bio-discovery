@@ -18,15 +18,31 @@ secrets.toml
 *.secrets
 
 # === Local Scientific Data Directories ===
-# Preserve directory structure and documentation only; never commit raw or large datasets.
+# Preserve directory structure, documentation, and acquisition manifests only;
+# never commit raw, interim, or processed datasets.
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/geo/
+data/raw/geo/*
+!data/raw/geo/GSE138614/
+data/raw/geo/GSE138614/*
+!data/raw/geo/GSE138614/acquisition-manifest.json
+!data/raw/geo/GSE279181/
+data/raw/geo/GSE279181/*
+!data/raw/geo/GSE279181/acquisition-manifest.json
 data/processed/*
 !data/processed/.gitkeep
 data/interim/*
 !data/interim/.gitkeep
 data/external/*
 !data/external/.gitkeep
+!data/external/genesets/
+data/external/genesets/*
+!data/external/genesets/msigdb/
+data/external/genesets/msigdb/*
+!data/external/genesets/msigdb/2026.2.Hs/
+data/external/genesets/msigdb/2026.2.Hs/*
+!data/external/genesets/msigdb/2026.2.Hs/geneset-manifest.json
 data/cache/
 
 # === Scientific & Bioinformatics Large Data Formats ===
@@ -105,8 +121,21 @@ htmlcov/
 
 # === R ===
 .Rhistory
+.RData
+.Ruserdata
 .Rproj.user/
 renv/library/
+renv/local/
+renv/cellar/
+renv/lock/
+renv/python/
+renv/staging/
+analysis/renv/library/
+analysis/renv/local/
+analysis/renv/cellar/
+analysis/renv/lock/
+analysis/renv/python/
+analysis/renv/staging/
 
 # === Node / Frontend ===
 node_modules/
@@ -125,6 +154,7 @@ desktop.ini
 .idea/
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 *.swp
 *.swo
 *.log
