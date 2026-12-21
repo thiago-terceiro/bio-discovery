@@ -1,0 +1,188 @@
+schema_version: 1.0.0
+ticket_id: BIO-010
+specification_version: 0.1.0-frozen-proposal
+status: frozen_proposal_pending_owner_review
+bio008_2_yaml_activated: false
+dataset: GSE138614
+primary_contrast: Focal_Lesion - NAWM
+upstream_bio009_provenance:
+  bio009_spec_relpath: docs/analysis/bio-009-analysis-specification.yaml
+  bio009_spec_sha256: f6bb2b316bdf093481f5c1a52c3fb517f24c44020ca48d38c01c3172b6752fa5
+  bio009_primary_de_relpath: data/interim/geo/GSE138614/bio-009/de_results/Set_5a_combined_conservative_rrna90_de.csv
+  bio009_primary_de_sha256: 7cbac19b6e33b5fe74ace5156c3fa29cddd422b73fc67fb45cf264e81a471c56
+ranking_and_identifiers:
+  primary_ranking_metric:
+    value: test_stat (signed limma moderated t-statistic; edgeR signed LR stat for
+      QLF)
+    epistemic_label: Literature-supported
+    rationale: Preserves effect direction and donor-level uncertainty without hard
+      FDR cutoff.
+  tie_handling:
+    value: Deterministic secondary sort by ascending integer NCBI gene_id
+    epistemic_label: Project-selected
+    rationale: Detected 2 exact ties in Set_5a; sorted via (-test_stat, gene_id_asc)
+      before fgseaMultilevel.
+  gene_identifier_primary:
+    value: NCBI Entrez GeneID (integer key from Human.GRCh38.p13.annot.tsv.gz)
+    epistemic_label: Database-defined
+    rationale: 1:1 unique across all tested BIO-009 rows; eliminates symbol alias
+      collisions.
+  gene_universe_policy:
+    value: Scenario-specific BIO-009 tested gene universe after filterByExpr
+    epistemic_label: Literature-supported
+    rationale: Set_5a background = 29054 tested genes; never expanded to unexpressed
+      whole-genome background.
+gene_set_databases:
+  release: 2026.2.Hs
+  source_repository: Broad Institute MSigDB
+  license_summary: CC BY 4.0 (Broad Institute MSigDB v2026.2.Hs; verify source sub-collection
+    terms for reuse)
+  collections:
+  - collection_id: Hallmark
+    tier: primary
+    id_format: entrez
+    filename: h.all.v2026.2.Hs.entrez.gmt
+    source_url: https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2026.2.Hs/h.all.v2026.2.Hs.entrez.gmt
+    sha256: a26578a72aed3171fffce4d2cda8672c41783f4deb7a3743f16b3f5af82b355e
+    raw_gene_sets: 50
+    epistemic_label: Database-defined
+  - collection_id: Hallmark
+    tier: primary
+    id_format: symbol
+    filename: h.all.v2026.2.Hs.symbols.gmt
+    source_url: https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2026.2.Hs/h.all.v2026.2.Hs.symbols.gmt
+    sha256: 56bba1300555fb6302844fc8cdca63406eb50fa1a2472ec86468747efb3fb89b
+    raw_gene_sets: 50
+    epistemic_label: Database-defined
+  - collection_id: Reactome
+    tier: primary
+    id_format: entrez
+    filename: c2.cp.reactome.v2026.2.Hs.entrez.gmt
+    source_url: https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2026.2.Hs/c2.cp.reactome.v2026.2.Hs.entrez.gmt
+    sha256: b3e7c7326e2baada10c4fd9c2ba5b4e703c9a975a9159673844fc20b510a0ed4
+    raw_gene_sets: 1867
+    epistemic_label: Database-defined
+  - collection_id: Reactome
+    tier: primary
+    id_format: symbol
+    filename: c2.cp.reactome.v2026.2.Hs.symbols.gmt
+    source_url: https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2026.2.Hs/c2.cp.reactome.v2026.2.Hs.symbols.gmt
+    sha256: a54f00e2016a90dfbfb33569ee45fed81633eaa2cac6da36be10ac4c3c106708
+    raw_gene_sets: 1867
+    epistemic_label: Database-defined
+  - collection_id: GO_BP
+    tier: secondary_exploratory
+    id_format: entrez
+    filename: c5.go.bp.v2026.2.Hs.entrez.gmt
+    source_url: https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2026.2.Hs/c5.go.bp.v2026.2.Hs.entrez.gmt
+    sha256: 490f05d3e2d3a0c9a9d1b80c57fddfd449878eaec356c42312240ac908f85948
+    raw_gene_sets: 6905
+    epistemic_label: Database-defined
+  - collection_id: GO_BP
+    tier: secondary_exploratory
+    id_format: symbol
+    filename: c5.go.bp.v2026.2.Hs.symbols.gmt
+    source_url: https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2026.2.Hs/c5.go.bp.v2026.2.Hs.symbols.gmt
+    sha256: c52dedc2e3aa722406a2a0829b29e11d22deb962714a90b763a0f8cc45c17c9e
+    raw_gene_sets: 6905
+    epistemic_label: Database-defined
+  min_gene_set_size:
+    value: 15
+    epistemic_label: Project-selected
+    rationale: BIO-005 SAP default after scenario universe intersection.
+  max_gene_set_size:
+    value: 500
+    epistemic_label: Project-selected
+    rationale: BIO-005 SAP default after scenario universe intersection.
+enrichment_methods:
+  primary_method:
+    value: fgsea::fgseaMultilevel
+    epistemic_label: Literature-supported
+    rationale: Korotkevich et al. 2021 multilevel adaptive GSEA algorithm.
+  fgsea_parameters:
+    scoreType: std
+    gseaParam: 1
+    nPermSimple: 1000
+    eps: 1.0e-50
+    nproc: 1
+    seed: 20260401
+  multiple_testing:
+    value: Benjamini-Hochberg FDR within each scenario x collection
+    epistemic_label: Literature-supported
+    rationale: Controls expected false-discovery proportion per pre-specified collection.
+  secondary_ora:
+    value: Directional one-sided hypergeometric / Fisher test on Set_5a Up & Down
+      lists
+    epistemic_label: Project-selected
+    rationale: 'Primary list: BH FDR < 0.05; strict threshold: FDR < 0.05 & |log2FC|
+      >= 1.0.'
+  redundancy_clustering:
+    value: Leading-edge Jaccard similarity >= 0.35 connected components
+    epistemic_label: Exploratory heuristic
+    rationale: Groups overlapping pathways so shared leading edges are not double-counted.
+sensitivity_scenarios_and_universes:
+  Set_5a_combined_conservative_rrna90:
+    tier: primary
+    description: Primary Set 5a (7 donors, 48 samples, voomLmFit)
+    tested_gene_universe: 29054
+  Set_5b_combined_conservative_rrna50:
+    tier: core_sensitivity
+    description: Strict QC Set 5b (>50% rRNA excluded; 7 donors, 44 samples, voomLmFit)
+    tested_gene_universe: 29117
+  Set_1_all_paired_flags_retained:
+    tier: core_sensitivity
+    description: All-flags-retained Set 1 (58 NCBI samples, voomLmFit)
+    tested_gene_universe: 29747
+  Set_3_identity_uncertainty_sensitivity:
+    tier: core_sensitivity
+    description: Identity-uncertainty Set 3 (53 samples, voomLmFit)
+    tested_gene_universe: 29485
+  Set_4_near_duplicate_sensitivity:
+    tier: core_sensitivity
+    description: Near-duplicate-only exclusion Set 4 (57 samples, voomLmFit)
+    tested_gene_universe: 29566
+  Set_5a_equal_sample_weighted:
+    tier: core_sensitivity
+    description: Equal-sample-weighted donor-arm log2-CPM sensitivity (7 donors, 48
+      samples)
+    tested_gene_universe: 29054
+  Set_5a_edgeR_QLF:
+    tier: method_cross_check
+    description: edgeR glmQLFit/glmQLFTest cross-check on Set 5a (signed LR/z-like
+      stat)
+    tested_gene_universe: 29054
+  Set_2a_strict_tech_rrna90_or_lt3m:
+    tier: technical_sensitivity
+    description: Technical-only QC Set 2a (52 samples, voomLmFit)
+    tested_gene_universe: 29719
+  Set_5a_excl_RL:
+    tier: stage_sensitivity
+    description: Lesion-stage sensitivity excluding RL (7 donors, 46 samples, voomLmFit)
+    tested_gene_universe: 29069
+  Set_5a_AL_CA_only:
+    tier: stage_sensitivity
+    description: Lesion-stage sensitivity restricted to AL+CA (6 donors, 37 samples,
+      voomLmFit)
+    tested_gene_universe: 28984
+pathway_stability_criteria:
+  classes:
+  - statistically_significant_across_scenarios
+  - directionally_consistent
+  - sensitive_to_sample_governance
+  - primary_only
+  - not_reproducible_across_sensitivities
+  rule_epistemic_label: Exploratory heuristic
+  definition: 'Assessed across core governance/method sensitivities (Set_5b, Set_1,
+    Set_3, Set_4, Set_5a_equal_sample_weighted) relative to Set_5a: statistically_significant_across_scenarios
+    requires same NES sign across all 5 and padj < 0.05 in >=4/5 including Set_5b;
+    directionally_consistent requires same NES sign across >=4/5 (incl. Set_5b) without
+    flagged-sample reversal; sensitive_to_sample_governance covers pathways significant
+    in Set_5a that weaken or flip under flagged-sample Sets 1/4 or Set_5b; primary_only
+    loses significance across most sensitivities.'
+software_versions:
+  biodiscovery_version: 0.1.0
+  python_version: 3.12.7
+  pandas_version: 2.3.3
+  scipy_version: 1.18.1
+  uv_lock_sha256: 6a6a6f056d9cb21e260b675b669bf5898fa2c7a795728cbc8f5c935108e0ba8d
+  renv_lock_sha256: 86909718746f13928d2bcb4384cddb443022b3b23a2880f25a918c0406e16387
