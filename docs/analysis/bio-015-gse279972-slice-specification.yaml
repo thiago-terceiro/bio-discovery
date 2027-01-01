@@ -1,0 +1,94 @@
+schema_version: 1.1.0
+ticket_id: BIO-015
+revision: BIO-015.1
+status: working_slice_specification
+dataset_accession: GSE279972
+biobank: Netherlands Brain Bank (NBB), Project 1327
+ukmstb_independent_provenance: true
+bio014_yaml_activated: false
+bio014_yaml_sha256: 13b25271cf0aaa7ee4f5281117c73f42c310f2e7e4bfb31e1d05082371e80871
+generated_at_utc: '2026-12-30T14:22:12Z'
+working_decisions_g1_to_g6:
+- gate: G1
+  working_decision: Acquire only the official 43.4 MB GSE279972_RAW.tar; defer FASTQs
+    and Zenodo.
+  status: adopted_as_bio015_working_default
+- gate: G2
+  working_decision: Complete four mandatory Phase 1 verification gates before differential
+    expression.
+  status: adopted_as_bio015_working_default
+- gate: G3
+  working_decision: No universal RQN hard cutoff; report sensitivity scenarios.
+  status: adopted_as_bio015_working_default
+- gate: G4
+  working_decision: 'Primary estimand: paired Focal Lesion vs PLWM; mandatory stage/morphology
+    stratification; preserve six-donor Focal vs NAWM bridge.'
+  status: adopted_as_bio015_working_default
+- gate: G5
+  working_decision: Retain IgV genes in primary analysis; IgV-excluded sensitivity;
+    freeze BIO-010/012 programs before inspecting GSE279972 expression results.
+  status: adopted_as_bio015_working_default
+- gate: G6
+  working_decision: GSE283092 is not independent replication until NBB donor overlap
+    is resolved.
+  status: adopted_as_bio015_working_default
+governance_conflict_check: No conflicts identified with approved BIO-002/BIO-005/BIO-010/BIO-012
+  governance; BIO-014 YAML remains inactive and Phase 3-4 remain deferred.
+frozen_upstream_hashes:
+  bio010_spec: fadb5fa629ba4f8e08018bab01b2d69eef48acba60187fa7e17a27325582c90f
+  bio011_spec: b891495c3734c2149966e5564d141fea6b53b6da04c52e39572e8162fb547e5e
+  bio014_inventory: a9bc7273077edac0e76e6a8fd26d67e716a5b21a583bb19d7208e85a287e2f89
+  bio014_qc_proposal_inactive: 13b25271cf0aaa7ee4f5281117c73f42c310f2e7e4bfb31e1d05082371e80871
+  locked_programs_bio010: e3571b77364338afec3d4c90ae5d229bd626660aad924897c66a4f02754c4394
+phase1_authorization_policy:
+  rules:
+    PASS:
+      de_enrichment_allowed: true
+      decision: AUTHORIZED
+      rule: No material warnings; DE/enrichment authorized.
+    PASS_WITH_WARNINGS:
+      de_enrichment_allowed: true
+      decision: AUTHORIZED_WITH_DISCLOSED_WARNINGS
+      rule: Legitimate technical or scientific warnings exist; DE/enrichment authorized
+        provided every warning is disclosed in the run manifest, CLI output, and report.
+    EXPLORATORY_FLAG:
+      de_enrichment_allowed: true
+      decision: AUTHORIZED_EXPLORATORY_ONLY
+      rule: Confounding aligned with the primary contrast was detected (e.g., within-donor
+        RNA-quality imbalance or within-donor batch-contrast confounding). DE/enrichment
+        authorized for exploratory use only; outputs must not be presented as confirmatory
+        results or as validated external replication.
+    BLOCKED:
+      de_enrichment_allowed: false
+      decision: NOT_AUTHORIZED
+      rule: DE/enrichment not authorized. Triggered by inexact sample reconciliation,
+        fewer than 2 complete paired donors, reported-vs-transcriptomic sex discordance,
+        or cross-donor near-duplicate expression profiles (sample-identity integrity
+        failures).
+  override_mechanism: none_implemented
+  override_policy: No override mechanism is implemented in BIO-015.1. Sample-identity
+    integrity failures (sex discordance, cross-donor near-duplicates) block DE/enrichment
+    unconditionally and require sample-identity investigation plus an owner-approved
+    code/governance change.
+scientific_safeguards:
+  experimental_unit: donor_id (never treat multiple samples per donor as independent)
+  pairing_policy: Require >= 1 retained sample in both contrasted states; exclude
+    incomplete pairs.
+  rqn_policy: No universal hard RQN cutoff; report RQN >= 3.0 sensitivity.
+  batch_policy: Track inferred GenomeScan prefix batch (105379-001 vs 105379-002);
+    report within-batch dominant sensitivity.
+  chemistry_uncertainty: Exact upstream rRNA depletion module and HTSeq -s strandedness
+    flag remain unconfirmed from gene counts alone.
+  igv_policy: Retain IgV in primary; run IgV-excluded sensitivity per G5.
+  dupcor_caveat: limma::duplicateCorrelation assumes a single consensus within-donor
+    correlation across genes; it is NOT a conventional random-intercept linear mixed
+    model and is restricted strictly to a sensitivity role.
+  replication_claim_boundary: All BIO-015 results are exploratory external-assessment
+    outputs; do not claim validated replication or causality without further checks
+    and owner review.
+software_versions:
+  biodiscovery_version: 0.1.0
+  python_version: 3.12.7
+  numpy_version: 2.2.6
+  pandas_version: 2.3.3
+  httpx_version: 0.29.0

@@ -30,6 +30,9 @@ data/raw/geo/GSE138614/*
 !data/raw/geo/GSE279181/
 data/raw/geo/GSE279181/*
 !data/raw/geo/GSE279181/acquisition-manifest.json
+!data/raw/geo/GSE279972/
+data/raw/geo/GSE279972/*
+!data/raw/geo/GSE279972/acquisition-manifest.json
 data/processed/*
 !data/processed/.gitkeep
 data/interim/*

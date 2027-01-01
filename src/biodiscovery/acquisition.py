@@ -62,7 +62,7 @@ class ArchiveMemberInfo(BaseModel):
 class ArchiveIntegrityResult(BaseModel):
     """Archive inspection and decompression integrity check result."""
 
-    archive_type: Literal["gzip", "tar.gz", "zip", "uncompressed"]
+    archive_type: Literal["gzip", "tar", "tar.gz", "zip", "uncompressed"]
     valid: bool
     decompressed_size_bytes: int | None = None
     member_count: int = 0
@@ -190,6 +190,56 @@ def inspect_archive_integrity(
     """Verify compressed archive integrity and record member metadata without extracting."""
     effective_name = expected_filename or path.name
     lower_name = effective_name.lower()
+
+    if lower_name.endswith(".tar") and not lower_name.endswith(".tar.gz"):
+        try:
+            members: list[ArchiveMemberInfo] = []
+            total_decompressed = 0
+            with tarfile.open(path, mode="r:") as tf:
+                for member in tf.getmembers():
+                    if not member.isfile():
+                        continue
+                    extracted = tf.extractfile(member)
+                    if extracted is None:
+                        raise ValueError(f"Unreadable TAR member: {member.name}")
+                    if member.name.lower().endswith(".gz"):
+                        member_decompressed = 0
+                        with gzip.GzipFile(fileobj=extracted, mode="rb") as gz:
+                            while chunk := gz.read(CHUNK_SIZE_BYTES):
+                                member_decompressed += len(chunk)
+                        members.append(
+                            ArchiveMemberInfo(
+                                name=member.name,
+                                size_bytes=member_decompressed,
+                                compressed_size_bytes=member.size,
+                            )
+                        )
+                        total_decompressed += member_decompressed
+                    else:
+                        member_bytes = 0
+                        while chunk := extracted.read(CHUNK_SIZE_BYTES):
+                            member_bytes += len(chunk)
+                        members.append(
+                            ArchiveMemberInfo(
+                                name=member.name,
+                                size_bytes=member_bytes,
+                                compressed_size_bytes=None,
+                            )
+                        )
+                        total_decompressed += member_bytes
+            return ArchiveIntegrityResult(
+                archive_type="tar",
+                valid=True,
+                decompressed_size_bytes=total_decompressed,
+                member_count=len(members),
+                members=members,
+            )
+        except Exception as exc:
+            return ArchiveIntegrityResult(
+                archive_type="tar",
+                valid=False,
+                error=f"{type(exc).__name__}: {exc}",
+            )
 
     if lower_name.endswith((".tar.gz", ".tgz")):
         try:

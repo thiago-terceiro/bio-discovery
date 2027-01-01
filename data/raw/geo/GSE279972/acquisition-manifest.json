@@ -1,0 +1,597 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_accession": "GSE279972",
+  "generated_at_utc": "2026-12-21T19:52:25Z",
+  "acquisition_software_version": "biodiscovery/0.1.0",
+  "python_version": "3.12.7",
+  "httpx_version": "0.29.0",
+  "dry_run": false,
+  "files": [
+    {
+      "dataset_accession": "GSE279972",
+      "source_repository": "NCBI GEO (FTP suppl)",
+      "original_filename": "GSE279972_RAW.tar",
+      "description": "Author-deposited per-sample HTSeq v2.0.2 count archive (109 GRCh38.p13 *.count.txt.gz files; van der Vliet et al., 2026).",
+      "file_format": "tar archive of gzipped HTSeq count tables",
+      "expected_role": "primary_author_htseq_count_archive",
+      "essential": true,
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE279nnn/GSE279972/suppl/GSE279972_RAW.tar",
+      "acquired_at_utc": null,
+      "local_relative_path": "data/raw/geo/GSE279972/original/GSE279972_RAW.tar",
+      "file_size_bytes": 43356160,
+      "expected_size_bytes": 43356160,
+      "content_length_bytes": null,
+      "size_matches_source": true,
+      "sha256": "6b53efed0bf9390be881de5f6dd2a23e4111ec8992c8626ca14a0a6741880011",
+      "published_source_checksum": null,
+      "published_checksum_algorithm": null,
+      "published_checksum_status": "not_published_by_source",
+      "http_status": null,
+      "content_type": null,
+      "last_modified": null,
+      "etag": null,
+      "archive_integrity": {
+        "archive_type": "tar",
+        "valid": true,
+        "decompressed_size_bytes": 160815233,
+        "member_count": 109,
+        "members": [
+          {
+            "name": "GSM8584367_105379-001-002.count.txt.gz",
+            "size_bytes": 1476826,
+            "compressed_size_bytes": 399272
+          },
+          {
+            "name": "GSM8584368_105379-001-003.count.txt.gz",
+            "size_bytes": 1484047,
+            "compressed_size_bytes": 405673
+          },
+          {
+            "name": "GSM8584369_105379-001-004.count.txt.gz",
+            "size_bytes": 1484911,
+            "compressed_size_bytes": 406713
+          },
+          {
+            "name": "GSM8584370_105379-001-005.count.txt.gz",
+            "size_bytes": 1477484,
+            "compressed_size_bytes": 400094
+          },
+          {
+            "name": "GSM8584371_105379-001-006.count.txt.gz",
+            "size_bytes": 1474023,
+            "compressed_size_bytes": 396802
+          },
+          {
+            "name": "GSM8584372_105379-001-007.count.txt.gz",
+            "size_bytes": 1478512,
+            "compressed_size_bytes": 400603
+          },
+          {
+            "name": "GSM8584373_105379-001-009.count.txt.gz",
+            "size_bytes": 1471294,
+            "compressed_size_bytes": 393612
+          },
+          {
+            "name": "GSM8584374_105379-001-010.count.txt.gz",
+            "size_bytes": 1448727,
+            "compressed_size_bytes": 363537
+          },
+          {
+            "name": "GSM8584375_105379-001-011.count.txt.gz",
+            "size_bytes": 1472812,
+            "compressed_size_bytes": 395401
+          },
+          {
+            "name": "GSM8584376_105379-001-012.count.txt.gz",
+            "size_bytes": 1479077,
+            "compressed_size_bytes": 401339
+          },
+          {
+            "name": "GSM8584377_105379-001-013.count.txt.gz",
+            "size_bytes": 1476147,
+            "compressed_size_bytes": 397888
+          },
+          {
+            "name": "GSM8584378_105379-001-014.count.txt.gz",
+            "size_bytes": 1461695,
+            "compressed_size_bytes": 382125
+          },
+          {
+            "name": "GSM8584379_105379-001-015.count.txt.gz",
+            "size_bytes": 1480261,
+            "compressed_size_bytes": 401964
+          },
+          {
+            "name": "GSM8584380_105379-001-016.count.txt.gz",
+            "size_bytes": 1474916,
+            "compressed_size_bytes": 395481
+          },
+          {
+            "name": "GSM8584381_105379-001-017.count.txt.gz",
+            "size_bytes": 1474504,
+            "compressed_size_bytes": 395526
+          },
+          {
+            "name": "GSM8584382_105379-001-018.count.txt.gz",
+            "size_bytes": 1478817,
+            "compressed_size_bytes": 400194
+          },
+          {
+            "name": "GSM8584383_105379-001-019.count.txt.gz",
+            "size_bytes": 1475333,
+            "compressed_size_bytes": 396723
+          },
+          {
+            "name": "GSM8584384_105379-001-020.count.txt.gz",
+            "size_bytes": 1479742,
+            "compressed_size_bytes": 402201
+          },
+          {
+            "name": "GSM8584385_105379-001-021.count.txt.gz",
+            "size_bytes": 1470530,
+            "compressed_size_bytes": 392398
+          },
+          {
+            "name": "GSM8584386_105379-001-022.count.txt.gz",
+            "size_bytes": 1483598,
+            "compressed_size_bytes": 405514
+          },
+          {
+            "name": "GSM8584387_105379-001-023.count.txt.gz",
+            "size_bytes": 1477598,
+            "compressed_size_bytes": 398692
+          },
+          {
+            "name": "GSM8584388_105379-001-024.count.txt.gz",
+            "size_bytes": 1482561,
+            "compressed_size_bytes": 403975
+          },
+          {
+            "name": "GSM8584389_105379-001-025.count.txt.gz",
+            "size_bytes": 1470925,
+            "compressed_size_bytes": 391078
+          },
+          {
+            "name": "GSM8584390_105379-001-026.count.txt.gz",
+            "size_bytes": 1468229,
+            "compressed_size_bytes": 389867
+          },
+          {
+            "name": "GSM8584391_105379-001-027.count.txt.gz",
+            "size_bytes": 1478872,
+            "compressed_size_bytes": 399209
+          },
+          {
+            "name": "GSM8584392_105379-001-028.count.txt.gz",
+            "size_bytes": 1478341,
+            "compressed_size_bytes": 399177
+          },
+          {
+            "name": "GSM8584393_105379-001-029.count.txt.gz",
+            "size_bytes": 1475114,
+            "compressed_size_bytes": 397244
+          },
+          {
+            "name": "GSM8584394_105379-001-030.count.txt.gz",
+            "size_bytes": 1476597,
+            "compressed_size_bytes": 398714
+          },
+          {
+            "name": "GSM8584395_105379-001-031.count.txt.gz",
+            "size_bytes": 1479225,
+            "compressed_size_bytes": 401177
+          },
+          {
+            "name": "GSM8584396_105379-001-032.count.txt.gz",
+            "size_bytes": 1477783,
+            "compressed_size_bytes": 400192
+          },
+          {
+            "name": "GSM8584397_105379-001-033.count.txt.gz",
+            "size_bytes": 1467956,
+            "compressed_size_bytes": 389261
+          },
+          {
+            "name": "GSM8584398_105379-001-034.count.txt.gz",
+            "size_bytes": 1479602,
+            "compressed_size_bytes": 401377
+          },
+          {
+            "name": "GSM8584399_105379-001-035.count.txt.gz",
+            "size_bytes": 1482407,
+            "compressed_size_bytes": 404742
+          },
+          {
+            "name": "GSM8584400_105379-001-037.count.txt.gz",
+            "size_bytes": 1473278,
+            "compressed_size_bytes": 395660
+          },
+          {
+            "name": "GSM8584401_105379-001-038.count.txt.gz",
+            "size_bytes": 1464496,
+            "compressed_size_bytes": 384904
+          },
+          {
+            "name": "GSM8584402_105379-001-039.count.txt.gz",
+            "size_bytes": 1479567,
+            "compressed_size_bytes": 401148
+          },
+          {
+            "name": "GSM8584403_105379-001-040.count.txt.gz",
+            "size_bytes": 1481866,
+            "compressed_size_bytes": 403421
+          },
+          {
+            "name": "GSM8584404_105379-001-041.count.txt.gz",
+            "size_bytes": 1488082,
+            "compressed_size_bytes": 409695
+          },
+          {
+            "name": "GSM8584405_105379-001-042.count.txt.gz",
+            "size_bytes": 1481461,
+            "compressed_size_bytes": 402670
+          },
+          {
+            "name": "GSM8584406_105379-001-043.count.txt.gz",
+            "size_bytes": 1478036,
+            "compressed_size_bytes": 399742
+          },
+          {
+            "name": "GSM8584407_105379-001-044.count.txt.gz",
+            "size_bytes": 1483749,
+            "compressed_size_bytes": 405053
+          },
+          {
+            "name": "GSM8584408_105379-001-046.count.txt.gz",
+            "size_bytes": 1480739,
+            "compressed_size_bytes": 403326
+          },
+          {
+            "name": "GSM8584409_105379-001-047.count.txt.gz",
+            "size_bytes": 1478365,
+            "compressed_size_bytes": 400917
+          },
+          {
+            "name": "GSM8584410_105379-001-048.count.txt.gz",
+            "size_bytes": 1477759,
+            "compressed_size_bytes": 400192
+          },
+          {
+            "name": "GSM8584411_105379-001-049.count.txt.gz",
+            "size_bytes": 1462593,
+            "compressed_size_bytes": 383681
+          },
+          {
+            "name": "GSM8584412_105379-001-050.count.txt.gz",
+            "size_bytes": 1467754,
+            "compressed_size_bytes": 388851
+          },
+          {
+            "name": "GSM8584413_105379-001-051.count.txt.gz",
+            "size_bytes": 1474916,
+            "compressed_size_bytes": 396992
+          },
+          {
+            "name": "GSM8584414_105379-001-052.count.txt.gz",
+            "size_bytes": 1468421,
+            "compressed_size_bytes": 389620
+          },
+          {
+            "name": "GSM8584415_105379-001-054.count.txt.gz",
+            "size_bytes": 1479204,
+            "compressed_size_bytes": 400701
+          },
+          {
+            "name": "GSM8584416_105379-001-055.count.txt.gz",
+            "size_bytes": 1480623,
+            "compressed_size_bytes": 401540
+          },
+          {
+            "name": "GSM8584417_105379-001-057.count.txt.gz",
+            "size_bytes": 1480042,
+            "compressed_size_bytes": 402690
+          },
+          {
+            "name": "GSM8584418_105379-001-058.count.txt.gz",
+            "size_bytes": 1480260,
+            "compressed_size_bytes": 402584
+          },
+          {
+            "name": "GSM8584419_105379-001-059.count.txt.gz",
+            "size_bytes": 1482487,
+            "compressed_size_bytes": 404445
+          },
+          {
+            "name": "GSM8584420_105379-001-060.count.txt.gz",
+            "size_bytes": 1481882,
+            "compressed_size_bytes": 404107
+          },
+          {
+            "name": "GSM8584421_105379-001-061.count.txt.gz",
+            "size_bytes": 1480429,
+            "compressed_size_bytes": 402681
+          },
+          {
+            "name": "GSM8584422_105379-001-062.count.txt.gz",
+            "size_bytes": 1454214,
+            "compressed_size_bytes": 373341
+          },
+          {
+            "name": "GSM8584423_105379-001-063.count.txt.gz",
+            "size_bytes": 1476555,
+            "compressed_size_bytes": 398722
+          },
+          {
+            "name": "GSM8584424_105379-001-064.count.txt.gz",
+            "size_bytes": 1465847,
+            "compressed_size_bytes": 387011
+          },
+          {
+            "name": "GSM8584425_105379-001-066.count.txt.gz",
+            "size_bytes": 1475729,
+            "compressed_size_bytes": 398120
+          },
+          {
+            "name": "GSM8584426_105379-001-070.count.txt.gz",
+            "size_bytes": 1481182,
+            "compressed_size_bytes": 403570
+          },
+          {
+            "name": "GSM8584427_105379-001-071.count.txt.gz",
+            "size_bytes": 1477569,
+            "compressed_size_bytes": 400296
+          },
+          {
+            "name": "GSM8584428_105379-001-072.count.txt.gz",
+            "size_bytes": 1480383,
+            "compressed_size_bytes": 402606
+          },
+          {
+            "name": "GSM8584429_105379-001-073.count.txt.gz",
+            "size_bytes": 1481754,
+            "compressed_size_bytes": 402671
+          },
+          {
+            "name": "GSM8584430_105379-001-074.count.txt.gz",
+            "size_bytes": 1482020,
+            "compressed_size_bytes": 403399
+          },
+          {
+            "name": "GSM8584431_105379-001-075.count.txt.gz",
+            "size_bytes": 1476443,
+            "compressed_size_bytes": 398654
+          },
+          {
+            "name": "GSM8584432_105379-001-076.count.txt.gz",
+            "size_bytes": 1481368,
+            "compressed_size_bytes": 403169
+          },
+          {
+            "name": "GSM8584433_105379-001-077.count.txt.gz",
+            "size_bytes": 1479599,
+            "compressed_size_bytes": 401842
+          },
+          {
+            "name": "GSM8584434_105379-001-078.count.txt.gz",
+            "size_bytes": 1478862,
+            "compressed_size_bytes": 401626
+          },
+          {
+            "name": "GSM8584435_105379-001-079.count.txt.gz",
+            "size_bytes": 1463635,
+            "compressed_size_bytes": 385182
+          },
+          {
+            "name": "GSM8584436_105379-001-080.count.txt.gz",
+            "size_bytes": 1479110,
+            "compressed_size_bytes": 401743
+          },
+          {
+            "name": "GSM8584437_105379-001-081.count.txt.gz",
+            "size_bytes": 1477148,
+            "compressed_size_bytes": 398957
+          },
+          {
+            "name": "GSM8584438_105379-001-082.count.txt.gz",
+            "size_bytes": 1470991,
+            "compressed_size_bytes": 392720
+          },
+          {
+            "name": "GSM8584439_105379-001-083.count.txt.gz",
+            "size_bytes": 1476013,
+            "compressed_size_bytes": 397604
+          },
+          {
+            "name": "GSM8584440_105379-001-084.count.txt.gz",
+            "size_bytes": 1472216,
+            "compressed_size_bytes": 393596
+          },
+          {
+            "name": "GSM8584441_105379-001-085.count.txt.gz",
+            "size_bytes": 1466134,
+            "compressed_size_bytes": 387799
+          },
+          {
+            "name": "GSM8584442_105379-001-086.count.txt.gz",
+            "size_bytes": 1486037,
+            "compressed_size_bytes": 408165
+          },
+          {
+            "name": "GSM8584443_105379-001-087.count.txt.gz",
+            "size_bytes": 1482828,
+            "compressed_size_bytes": 404536
+          },
+          {
+            "name": "GSM8584444_105379-001-088.count.txt.gz",
+            "size_bytes": 1481231,
+            "compressed_size_bytes": 403371
+          },
+          {
+            "name": "GSM8584445_105379-001-089.count.txt.gz",
+            "size_bytes": 1459514,
+            "compressed_size_bytes": 378674
+          },
+          {
+            "name": "GSM8584446_105379-001-090.count.txt.gz",
+            "size_bytes": 1479957,
+            "compressed_size_bytes": 401616
+          },
+          {
+            "name": "GSM8584447_105379-001-091.count.txt.gz",
+            "size_bytes": 1479484,
+            "compressed_size_bytes": 401624
+          },
+          {
+            "name": "GSM8584448_105379-001-092.count.txt.gz",
+            "size_bytes": 1479996,
+            "compressed_size_bytes": 401282
+          },
+          {
+            "name": "GSM8584449_105379-001-093.count.txt.gz",
+            "size_bytes": 1466945,
+            "compressed_size_bytes": 387351
+          },
+          {
+            "name": "GSM8584450_105379-001-094.count.txt.gz",
+            "size_bytes": 1468435,
+            "compressed_size_bytes": 387255
+          },
+          {
+            "name": "GSM8584451_105379-001-095.count.txt.gz",
+            "size_bytes": 1474301,
+            "compressed_size_bytes": 396303
+          },
+          {
+            "name": "GSM8584452_105379-001-096.count.txt.gz",
+            "size_bytes": 1476067,
+            "compressed_size_bytes": 398157
+          },
+          {
+            "name": "GSM8584453_105379-001-097.count.txt.gz",
+            "size_bytes": 1449336,
+            "compressed_size_bytes": 365184
+          },
+          {
+            "name": "GSM8584454_105379-001-098.count.txt.gz",
+            "size_bytes": 1450653,
+            "compressed_size_bytes": 368243
+          },
+          {
+            "name": "GSM8584455_105379-001-099.count.txt.gz",
+            "size_bytes": 1462858,
+            "compressed_size_bytes": 384416
+          },
+          {
+            "name": "GSM8584456_105379-001-100.count.txt.gz",
+            "size_bytes": 1457266,
+            "compressed_size_bytes": 377160
+          },
+          {
+            "name": "GSM8584457_105379-001-101.count.txt.gz",
+            "size_bytes": 1480274,
+            "compressed_size_bytes": 400500
+          },
+          {
+            "name": "GSM8584458_105379-001-102.count.txt.gz",
+            "size_bytes": 1481995,
+            "compressed_size_bytes": 403778
+          },
+          {
+            "name": "GSM8584459_105379-001-103.count.txt.gz",
+            "size_bytes": 1460741,
+            "compressed_size_bytes": 380316
+          },
+          {
+            "name": "GSM8584460_105379-001-104.count.txt.gz",
+            "size_bytes": 1480688,
+            "compressed_size_bytes": 402371
+          },
+          {
+            "name": "GSM8584461_105379-001-105.count.txt.gz",
+            "size_bytes": 1477998,
+            "compressed_size_bytes": 399450
+          },
+          {
+            "name": "GSM8584462_105379-001-106.count.txt.gz",
+            "size_bytes": 1481115,
+            "compressed_size_bytes": 403088
+          },
+          {
+            "name": "GSM8584463_105379-001-107.count.txt.gz",
+            "size_bytes": 1478570,
+            "compressed_size_bytes": 400595
+          },
+          {
+            "name": "GSM8584464_105379-001-108.count.txt.gz",
+            "size_bytes": 1479220,
+            "compressed_size_bytes": 401069
+          },
+          {
+            "name": "GSM8584465_105379-001-109.count.txt.gz",
+            "size_bytes": 1481964,
+            "compressed_size_bytes": 403711
+          },
+          {
+            "name": "GSM8584466_105379-002-001.count.txt.gz",
+            "size_bytes": 1478804,
+            "compressed_size_bytes": 401195
+          },
+          {
+            "name": "GSM8584467_105379-002-002.count.txt.gz",
+            "size_bytes": 1476747,
+            "compressed_size_bytes": 399501
+          },
+          {
+            "name": "GSM8584468_105379-002-003.count.txt.gz",
+            "size_bytes": 1480233,
+            "compressed_size_bytes": 402346
+          },
+          {
+            "name": "GSM8584469_105379-002-004.count.txt.gz",
+            "size_bytes": 1473798,
+            "compressed_size_bytes": 396883
+          },
+          {
+            "name": "GSM8584470_105379-002-005.count.txt.gz",
+            "size_bytes": 1468602,
+            "compressed_size_bytes": 390472
+          },
+          {
+            "name": "GSM8584471_105379-002-006.count.txt.gz",
+            "size_bytes": 1474427,
+            "compressed_size_bytes": 396195
+          },
+          {
+            "name": "GSM8584472_105379-002-007.count.txt.gz",
+            "size_bytes": 1479087,
+            "compressed_size_bytes": 401596
+          },
+          {
+            "name": "GSM8584473_105379-002-008.count.txt.gz",
+            "size_bytes": 1478034,
+            "compressed_size_bytes": 400386
+          },
+          {
+            "name": "GSM8584474_105379-002-009.count.txt.gz",
+            "size_bytes": 1473779,
+            "compressed_size_bytes": 396412
+          },
+          {
+            "name": "GSM8584475_105379-002-010.count.txt.gz",
+            "size_bytes": 1473002,
+            "compressed_size_bytes": 395511
+          }
+        ],
+        "error": null
+      },
+      "acquisition_status": "existing_verified",
+      "warnings": [
+        "No published cryptographic checksum available from source; SHA-256 was calculated locally after download."
+      ]
+    }
+  ],
+  "notes": [
+    "BIO-015 working decision G1: acquired only official GSE279972_RAW.tar; SRA FASTQs (PRJNA1175643) and Zenodo archives intentionally deferred.",
+    "Per-member nested gzip decompression integrity verified without extracting raw files."
+  ]
+}
