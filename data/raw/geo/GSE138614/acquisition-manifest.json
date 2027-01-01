@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_accession": "GSE138614",
+  "generated_at_utc": "2026-12-03T15:43:51Z",
+  "acquisition_software_version": "biodiscovery/0.1.0",
+  "python_version": "3.12.7",
+  "httpx_version": "0.29.0",
+  "dry_run": false,
+  "files": [
+    {
+      "dataset_accession": "GSE138614",
+      "source_repository": "NCBI GEO (FTP suppl)",
+      "original_filename": "GSE138614_countMatrix.txt.gz",
+      "description": "Author-deposited raw gene-level read count matrix (STAR 2.5.3a + HTSeq-count strict on GRCh38/hg38; added 2021-04-19)",
+      "file_format": "gzipped tab-delimited text",
+      "expected_role": "primary_author_raw_count_matrix",
+      "essential": true,
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE138nnn/GSE138614/suppl/GSE138614_countMatrix.txt.gz",
+      "acquired_at_utc": "2026-12-03T15:43:50Z",
+      "local_relative_path": "data/raw/geo/GSE138614/original/GSE138614_countMatrix.txt.gz",
+      "file_size_bytes": 5229203,
+      "expected_size_bytes": 5229203,
+      "content_length_bytes": 5229203,
+      "size_matches_source": true,
+      "sha256": "30f430b7b4101dd6f363fd19f7d54835545cf1e67005e9a10a26453876e14095",
+      "published_source_checksum": null,
+      "published_checksum_algorithm": null,
+      "published_checksum_status": "not_published_by_source",
+      "http_status": 200,
+      "content_type": "application/x-gzip",
+      "last_modified": "Mon, 19 Apr 2021 16:04:21 GMT",
+      "etag": null,
+      "archive_integrity": {
+        "archive_type": "gzip",
+        "valid": true,
+        "decompressed_size_bytes": 16112529,
+        "member_count": 1,
+        "members": [
+          {
+            "name": "GSE138614_countMatrix.txt",
+            "size_bytes": 16112529,
+            "compressed_size_bytes": 5229203
+          }
+        ],
+        "error": null
+      },
+      "acquisition_status": "acquired",
+      "warnings": [
+        "No published cryptographic checksum available from source; SHA-256 was calculated locally after download."
+      ]
+    },
+    {
+      "dataset_accession": "GSE138614",
+      "source_repository": "NCBI GEO (RNA-seq counts)",
+      "original_filename": "GSE138614_raw_counts_GRCh38.p13_NCBI.tsv.gz",
+      "description": "NCBI-generated standardized raw gene-level read count matrix (GRCh38.p13 / RefSeq NCBI GeneID)",
+      "file_format": "gzipped TSV",
+      "expected_role": "independent_ncbi_raw_count_matrix_crosscheck",
+      "essential": true,
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE138614&format=file&file=GSE138614_raw_counts_GRCh38.p13_NCBI.tsv.gz",
+      "acquired_at_utc": "2026-12-03T15:43:50Z",
+      "local_relative_path": "data/raw/geo/GSE138614/original/GSE138614_raw_counts_GRCh38.p13_NCBI.tsv.gz",
+      "file_size_bytes": 4444330,
+      "expected_size_bytes": 4444330,
+      "content_length_bytes": 4444330,
+      "size_matches_source": true,
+      "sha256": "da4b4049f5fb821c934dc2f11689d4f35c3763d4bcdf66c1f9ea764d6d2cc0e0",
+      "published_source_checksum": null,
+      "published_checksum_algorithm": null,
+      "published_checksum_status": "not_published_by_source",
+      "http_status": 200,
+      "content_type": "application/x-gzip",
+      "last_modified": "Fri, 13 Jan 2023 23:50:02 GMT",
+      "etag": null,
+      "archive_integrity": {
+        "archive_type": "gzip",
+        "valid": true,
+        "decompressed_size_bytes": 11734525,
+        "member_count": 1,
+        "members": [
+          {
+            "name": "GSE138614_raw_counts_GRCh38.p13_NCBI.tsv",
+            "size_bytes": 11734525,
+            "compressed_size_bytes": 4444330
+          }
+        ],
+        "error": null
+      },
+      "acquisition_status": "acquired",
+      "warnings": [
+        "No published cryptographic checksum available from source; SHA-256 was calculated locally after download."
+      ]
+    },
+    {
+      "dataset_accession": "GSE138614",
+      "source_repository": "NCBI GEO (RNA-seq counts annotation)",
+      "original_filename": "Human.GRCh38.p13.annot.tsv.gz",
+      "description": "NCBI GEO GRCh38.p13 human gene annotation table (GeneID, Symbol, EnsemblGeneID, GeneType, genomic coordinates)",
+      "file_format": "gzipped TSV",
+      "expected_role": "reference_gene_annotation_grch38_p13",
+      "essential": true,
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/download/?format=file&type=rnaseq_counts&file=Human.GRCh38.p13.annot.tsv.gz",
+      "acquired_at_utc": "2026-12-03T15:43:51Z",
+      "local_relative_path": "data/raw/geo/GSE138614/original/Human.GRCh38.p13.annot.tsv.gz",
+      "file_size_bytes": 4417321,
+      "expected_size_bytes": 4417321,
+      "content_length_bytes": 4417321,
+      "size_matches_source": true,
+      "sha256": "a0b6ff49b0851334c709edbd52ae9c80ae998d66d9a30185de364ffb4a59efea",
+      "published_source_checksum": null,
+      "published_checksum_algorithm": null,
+      "published_checksum_status": "not_published_by_source",
+      "http_status": 200,
+      "content_type": "application/x-gzip",
+      "last_modified": "Tue, 08 Nov 2022 14:16:08 GMT",
+      "etag": null,
+      "archive_integrity": {
+        "archive_type": "gzip",
+        "valid": true,
+        "decompressed_size_bytes": 18384289,
+        "member_count": 1,
+        "members": [
+          {
+            "name": "Human.GRCh38.p13.annot.tsv",
+            "size_bytes": 18384289,
+            "compressed_size_bytes": 4417321
+          }
+        ],
+        "error": null
+      },
+      "acquisition_status": "acquired",
+      "warnings": [
+        "No published cryptographic checksum available from source; SHA-256 was calculated locally after download."
+      ]
+    },
+    {
+      "dataset_accession": "GSE138614",
+      "source_repository": "NCBI GEO (FTP matrix)",
+      "original_filename": "GSE138614_series_matrix.txt.gz",
+      "description": "GEO series matrix header file containing series and sample metadata in deposited GEO order",
+      "file_format": "gzipped GEO series matrix text",
+      "expected_role": "geo_series_matrix_metadata",
+      "essential": true,
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE138nnn/GSE138614/matrix/GSE138614_series_matrix.txt.gz",
+      "acquired_at_utc": "2026-12-03T15:43:51Z",
+      "local_relative_path": "data/raw/geo/GSE138614/original/GSE138614_series_matrix.txt.gz",
+      "file_size_bytes": 4847,
+      "expected_size_bytes": 4847,
+      "content_length_bytes": 4847,
+      "size_matches_source": true,
+      "sha256": "03a462dcc10f8b8a4437b3751e094bf4334bc65cccc6ded4fe7630e954cf4fa5",
+      "published_source_checksum": null,
+      "published_checksum_algorithm": null,
+      "published_checksum_status": "not_published_by_source",
+      "http_status": 200,
+      "content_type": "application/x-gzip",
+      "last_modified": "Fri, 09 Oct 2026 05:09:08 GMT",
+      "etag": null,
+      "archive_integrity": {
+        "archive_type": "gzip",
+        "valid": true,
+        "decompressed_size_bytes": 135652,
+        "member_count": 1,
+        "members": [
+          {
+            "name": "GSE138614_series_matrix.txt",
+            "size_bytes": 135652,
+            "compressed_size_bytes": 4847
+          }
+        ],
+        "error": null
+      },
+      "acquisition_status": "acquired",
+      "warnings": [
+        "No published cryptographic checksum available from source; SHA-256 was calculated locally after download."
+      ]
+    },
+    {
+      "dataset_accession": "GSE138614",
+      "source_repository": "NCBI GEO (FTP soft)",
+      "original_filename": "GSE138614_family.soft.gz",
+      "description": "GEO family SOFT archive containing full Series, Platform (GPL21697), and all 98 GSM metadata records including BioSample and SRX links",
+      "file_format": "gzipped GEO SOFT text",
+      "expected_role": "geo_family_soft_full_metadata",
+      "essential": true,
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE138nnn/GSE138614/soft/GSE138614_family.soft.gz",
+      "acquired_at_utc": "2026-12-03T15:43:51Z",
+      "local_relative_path": "data/raw/geo/GSE138614/original/GSE138614_family.soft.gz",
+      "file_size_bytes": 6342,
+      "expected_size_bytes": 6342,
+      "content_length_bytes": 6342,
+      "size_matches_source": true,
+      "sha256": "6759de97d11e24dc77addcd3b93d424a193226cf537abfd13c3551db0040050f",
+      "published_source_checksum": null,
+      "published_checksum_algorithm": null,
+      "published_checksum_status": "not_published_by_source",
+      "http_status": 200,
+      "content_type": "application/x-gzip",
+      "last_modified": "Fri, 09 Oct 2026 05:09:07 GMT",
+      "etag": null,
+      "archive_integrity": {
+        "archive_type": "gzip",
+        "valid": true,
+        "decompressed_size_bytes": 242803,
+        "member_count": 1,
+        "members": [
+          {
+            "name": "GSE138614_family.soft",
+            "size_bytes": 242803,
+            "compressed_size_bytes": 6342
+          }
+        ],
+        "error": null
+      },
+      "acquisition_status": "acquired",
+      "warnings": [
+        "No published cryptographic checksum available from source; SHA-256 was calculated locally after download."
+      ]
+    }
+  ],
+  "notes": [
+    "NCBI GEO does not publish cryptographic checksums (MD5/SHA-256) for GSE138614 supplementary, matrix, soft, or NCBI RNA-seq count files (suppl/filelist.txt returns 404 and HTTP responses omit Content-MD5). All SHA-256 hashes in this manifest were computed locally after verified download.",
+    "Pre-computed author edgeR DE tables (GSE138614_WM_vs_{AL,CA,IL,NAWM,RL}.txt.gz) are deliberately excluded because BIO-003 verified they were generated without patient_ID in the GLM (pseudoreplicated).",
+    "SRA SRP224883 raw FASTQ/SRA sequencing archives (98 runs, 405.23 GB) are deliberately excluded because both author and NCBI raw gene-level count matrices are publicly available."
+  ]
+}

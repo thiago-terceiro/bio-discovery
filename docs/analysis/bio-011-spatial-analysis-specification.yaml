@@ -1,0 +1,152 @@
+schema_version: 1.0.0
+ticket_id: BIO-011
+specification_version: 0.1.0-frozen-proposal
+status: frozen_proposal_pending_owner_review
+bio008_2_yaml_activated: false
+epistemic_scope: Donor-de-duplicated cross-modality spatial corroboration and localization;
+  NOT independent replication, causal mechanism proof, or therapeutic interpretation.
+upstream_provenance:
+  bio009_spec_sha256: f6bb2b316bdf093481f5c1a52c3fb517f24c44020ca48d38c01c3172b6752fa5
+  bio010_spec_sha256: fadb5fa629ba4f8e08018bab01b2d69eef48acba60187fa7e17a27325582c90f
+  gse279181_raw_h5ad_count: 18
+  gse279181_manifest_relpath: data/raw/geo/GSE279181/acquisition-manifest.json
+cohort_governance:
+  shared_biobank: UK Multiple Sclerosis Tissue Bank (Imperial College London)
+  confirmed_overlapping_donors_excluded_from_primary:
+  - MS549
+  - PDCO40
+  excluded_control_donors:
+  - CO96
+  primary_non_overlapping_ms_donors:
+  - MS197
+  - MS229
+  - MS377
+  - MS411
+  - MS497
+  - MS94
+  n_primary_non_overlapping_ms_donors: 6
+  confounding_blocks: 'Blocked for confirmatory DE: Chronic Inactive (n=2 total, n=1
+    non-overlapping [''MS497'']) sits 100% on physical chip [''V10U24-086''] with
+    zero Chronic Active or Control sections.'
+hierarchy_and_qc:
+  hierarchy: Donor -> Block -> Slide -> Niche -> Spot
+  retained_ms_wm_niches:
+  - PPWM
+  - LR
+  - LC
+  excluded_contaminant_niches:
+  - GM
+  - EP
+  - Ependym
+  spot_qc_primary_author_aligned:
+    min_umis_per_spot: 200
+    min_genes_per_spot: 200
+    max_mt_pct: null
+    rationale: Matches saezlab/VisiumMS vs.py (min_genes=200, no Visium MT% cutoff);
+      retains all N=6 non-overlapping MS donors while flagging MS94 69.4% MT.
+  spot_qc_strict_sensitivity:
+    name: strict_mt25_qc_N5
+    min_umis_per_spot: 500
+    min_genes_per_spot: 300
+    max_mt_pct: 25.0
+    rationale: Excludes MS94 (69.4% median MT) and high-MT spots in MS229/MS377I,
+      leaving N=5 non-overlapping MS donors.
+  aggregation_rule: 'Raw integer UMI sums: Slide -> Block x Niche -> Donor x Niche'
+statistical_models:
+  primary_donor_niche_de: edgeR::voomLmFit(~ 0 + niche + donor_id, block = NULL) +
+    eBayes(robust = TRUE) on non-overlapping MS donors (N = 6)
+  primary_contrasts:
+  - LR_vs_PPWM
+  - LC_vs_PPWM
+  - LR_vs_LC
+  program_enrichment_on_spatial_ranks: fgsea::fgseaMultilevel on signed moderated
+    t-stats (minSize = 5, maxSize = 500, nPermSimple = 1000, eps = 1e-50, seed = 20260401)
+  donor_level_program_tests: Paired donor t-test & Wilcoxon signed-rank on TMM log2-CPM
+    z-scores + exact donor sign agreement counts
+  sensitivities:
+  - Strict spot QC strict_mt25_qc_N5 (MT<=25%, UMI>=500, genes>=300; N=5)
+  - MS-CA only (N = 5 donors)
+  - MS377 single-block A2D2-only vs A2D4-only (N = 6 donors)
+  - Shared-cohort MS sensitivity including overlapping MS549 (N = 7 donors)
+  - Leave-one-donor-out (LODO) on N = 6 non-overlapping MS donors
+locked_biological_programs:
+  P01_adaptive_immune:
+    label: Adaptive Immune Response
+    bio010_direction: Up
+    n_nonredundant_genes: 339
+    source_pathways:
+    - HALLMARK_ALLOGRAFT_REJECTION
+    - REACTOME_IMMUNOREGULATORY_INTERACTIONS_BETWEEN_A_LYMPHOID_AND_A_NON_LYMPHOID_CELL
+    - GOBP_ADAPTIVE_IMMUNE_RESPONSE
+  P02_innate_immune:
+    label: Innate Immune Response
+    bio010_direction: Up
+    n_nonredundant_genes: 392
+    source_pathways:
+    - REACTOME_NEUTROPHIL_DEGRANULATION
+    - HALLMARK_INFLAMMATORY_RESPONSE
+    - GOBP_REGULATION_OF_INNATE_IMMUNE_RESPONSE
+  P03_complement:
+    label: Complement Cascade
+    bio010_direction: Up
+    n_nonredundant_genes: 128
+    source_pathways:
+    - HALLMARK_COMPLEMENT
+    - REACTOME_COMPLEMENT_CASCADE
+    - REACTOME_INITIAL_TRIGGERING_OF_COMPLEMENT
+  P04_cytokine_signaling:
+    label: Cytokine & Interferon Signaling
+    bio010_direction: Up
+    n_nonredundant_genes: 324
+    source_pathways:
+    - HALLMARK_INTERFERON_GAMMA_RESPONSE
+    - HALLMARK_TNFA_SIGNALING_VIA_NFKB
+    - REACTOME_SIGNALING_BY_INTERLEUKINS
+    - HALLMARK_INTERFERON_ALPHA_RESPONSE
+  P05_ecm_vascular:
+    label: Extracellular Matrix & Vascular Remodeling
+    bio010_direction: Up
+    n_nonredundant_genes: 246
+    source_pathways:
+    - HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+    - REACTOME_EXTRACELLULAR_MATRIX_ORGANIZATION
+    - REACTOME_CELL_SURFACE_INTERACTIONS_AT_THE_VASCULAR_WALL
+    - HALLMARK_ANGIOGENESIS
+  P06_oligodendrocyte_myelin:
+    label: Oligodendrocyte & Myelin Processes
+    bio010_direction: Down
+    n_nonredundant_genes: 39
+    source_pathways:
+    - GOBP_MYELIN_ASSEMBLY
+    - GOBP_OLIGODENDROCYTE_DIFFERENTIATION
+    - GOBP_REGULATION_OF_MYELINATION
+  P07_neuronal_ensheathment:
+    label: Neuronal Ensheathment
+    bio010_direction: Down
+    n_nonredundant_genes: 40
+    source_pathways:
+    - GOBP_ENSHEATHMENT_OF_NEURONS
+  P08_cholesterol_sterol:
+    label: Cholesterol & Sterol Biosynthesis
+    bio010_direction: Down
+    n_nonredundant_genes: 31
+    source_pathways:
+    - REACTOME_CHOLESTEROL_BIOSYNTHESIS
+    - REACTOME_ACTIVATION_OF_GENE_EXPRESSION_BY_SREBF_SREBP
+    - GOBP_STEROL_BIOSYNTHETIC_PROCESS
+  P09_mitochondrial_respiration:
+    label: Mitochondrial Respiration & OXPHOS
+    bio010_direction: Down
+    n_nonredundant_genes: 154
+    source_pathways:
+    - HALLMARK_OXIDATIVE_PHOSPHORYLATION
+    - REACTOME_RESPIRATORY_ELECTRON_TRANSPORT
+    - REACTOME_AEROBIC_RESPIRATION_AND_RESPIRATORY_ELECTRON_TRANSPORT
+software_versions:
+  biodiscovery_version: 0.1.0
+  python_version: 3.12.7
+  anndata_version: 0.12.19
+  pandas_version: 2.3.3
+  scipy_version: 1.18.1
+  uv_lock_sha256: 6a6a6f056d9cb21e260b675b669bf5898fa2c7a795728cbc8f5c935108e0ba8d
+  renv_lock_sha256: 86909718746f13928d2bcb4384cddb443022b3b23a2880f25a918c0406e16387

@@ -1,0 +1,455 @@
+spec_version: 0.1.0-frozen-proposal
+ticket_id: BIO-009
+status: frozen_proposal_pending_owner_review
+bio008_2_yaml_activated: false
+dataset_and_sources:
+  dataset_accession: GSE138614
+  organism: Homo sapiens
+  genome_build: GRCh38.p13
+  primary_count_matrix: data/raw/geo/GSE138614/original/GSE138614_raw_counts_GRCh38.p13_NCBI.tsv.gz
+  primary_count_matrix_sha256: da4b4049f5fb821c934dc2f11689d4f35c3763d4bcdf66c1f9ea764d6d2cc0e0
+  annotation_source: data/raw/geo/GSE138614/original/Human.GRCh38.p13.annot.tsv.gz
+  annotation_release: NCBI Homo sapiens Annotation Release 109.20190905
+  annotation_sha256: a0b6ff49b0851334c709edbd52ae9c80ae998d66d9a30185de364ffb4a59efea
+  author_matrix_excluded_from_primary: true
+  author_matrix_exclusion_note: Author count matrix is NOT used to rescue missing GSM4114316 or alter
+    NCBI counts.
+gene_universe:
+  strategy_name: Strategy_C_active_non_rrna
+  raw_ncbi_features: 39376
+  excluded_annotated_rrna: 39
+  excluded_non_active_features: 1610
+  retained_active_non_rrna_features: 37727
+  sum_or_merge_secondary_ids:
+    value: false
+    evidence_label: Literature-supported
+    rationale: Obsolete secondary/discontinued GeneIDs are excluded cleanly rather than summed.
+  feature_universe_rule:
+    value: Status == 'active' AND GeneType != 'rRNA'
+    evidence_label: Dataset-derived descriptive flag
+    rationale: Eliminates nuclear/MT rRNA and 1,610 unannotated obsolete features.
+feature_filtering_and_normalization:
+  filtering_method:
+    value: edgeR::filterByExpr(y, design = design)
+    evidence_label: Literature-supported
+    rationale: Design-aware expression filter applied consistently across every scenario.
+  filtering_defaults:
+    min_count:
+      value: 10
+      evidence_label: Literature-supported
+      rationale: edgeR::filterByExpr default minimum count threshold.
+    min_total_count:
+      value: 15
+      evidence_label: Literature-supported
+      rationale: edgeR::filterByExpr default minimum total count across profiles.
+    min_prop:
+      value: 0.7
+      evidence_label: Literature-supported
+      rationale: edgeR::filterByExpr default minimum group proportion.
+  normalization_method:
+    value: edgeR::calcNormFactors(y, method = 'TMM')
+    evidence_label: Literature-supported
+    rationale: Robinson & Oshlack (2010) trimmed mean of M-values on active non-rRNA counts.
+experimental_design_and_primary_model:
+  experimental_unit: geo_donor_id (unique human donor; n=7 progressive MS donors)
+  aggregation_method: Sum raw integer counts per (geo_donor_id, tissue_state) across QC-eligible samples
+    to avoid sample-level pseudoreplication.
+  primary_comparison: Focal_Lesion - NAWM
+  estimand_definition: Pan-lesional donor-averaged log2 fold-change comparing pooled focal MS white-matter
+    lesions (AL/CA/IL/RL) against paired intra-donor NAWM.
+  design_formula: ~ 0 + tissue_state + donor_id
+  blocking_factor: null
+  model_primary:
+    value: edgeR::voomLmFit(..., block = NULL) + limma::eBayes(robust = TRUE)
+    evidence_label: Literature-supported
+    rationale: BIO-005 SAP primary engine with exact-zero df tracking and 95% CIs.
+  model_crosscheck:
+    value: edgeR::estimateDisp(robust = TRUE) + edgeR::glmQLFit(robust = TRUE) + glmQLFTest
+    evidence_label: Literature-supported
+    rationale: Co-primary discrete NB cross-check on identical pseudobulk counts & design.
+  equal_sample_weighted_sensitivity:
+    value: Per-sample TMM log2-CPM averaged with equal weight per sample within donor-state
+    evidence_label: Project-selected sensitivity threshold
+    rationale: BIO-005 Sensitivity A checking sensitivity to multi-sample donor weighting.
+  leave_one_donor_out_lodo: true
+  lesion_stage_pooling_sensitivities:
+  - Set_5a_excl_RL (removes RL samples while preserving 7/7 donors)
+  - Set_5a_AL_CA_only (retains AL+CA vs NAWM across 6/7 donors; MS9 IL-only omitted)
+multiple_testing_and_missing_data:
+  multiple_testing_procedure:
+    value: Benjamini-Hochberg FDR (p.adjust / topTable adjust.method = 'BH')
+    evidence_label: Literature-supported
+    rationale: Controls expected false discovery proportion across retained genes.
+  fdr_reporting_thresholds:
+    primary_flag_fdr:
+      value: 0.05
+      evidence_label: Literature-supported
+      rationale: Standard descriptive BH FDR flag; NOT the probability a gene is truly DE.
+    exploratory_secondary_fdr:
+      value: 0.1
+      evidence_label: Project-selected sensitivity threshold
+      rationale: Exploratory sensitivity reporting cutoff given n=7 small donor df=6.
+  missing_data_behavior:
+    omitted_ncbi_sample_policy:
+      value: Exclude GSM4114316 (omitted in NCBI; 25,138 author counts) without rescue
+      evidence_label: Dataset-derived descriptive flag
+      rationale: Author matrix is prohibited from substituting missing NCBI samples.
+    incomplete_donor_pair_behavior: Fail fast with ValueError if a required paired scenario lacks NAWM
+      or Focal_Lesion for an expected donor; omit donor honestly in AL+CA stage subset.
+sample_sets:
+  primary_sample_set:
+    value: Set_5a_combined_conservative_rrna90
+    evidence_label: Project-selected sensitivity threshold
+    rationale: BIO-008.2 primary candidate (48 samples, 7 donors; excl >90% rRNA & identity flags).
+  strict_sensitivity_set:
+    value: Set_5b_combined_conservative_rrna50
+    evidence_label: Project-selected sensitivity threshold
+    rationale: BIO-008.2 strict sensitivity (44 samples, 7 donors; adds >50% rRNA exclusions).
+  extreme_rrna_threshold_pct:
+    value: 90.0
+    evidence_label: Dataset-derived descriptive flag
+    rationale: Empirical Ribo-Zero collapse flag (<3M active non-rRNA); not universal.
+  elevated_rrna_sensitivity_pct:
+    value: 50.0
+    evidence_label: Project-selected sensitivity threshold
+    rationale: Sensitivity flag for moderate/high rRNA burden (50.5%-76.0%).
+  minimum_active_non_rrna_primary:
+    value: 3000000
+    evidence_label: Project-selected sensitivity threshold
+    rationale: Coincides with >90% rRNA collapse exclusions in Set_2a/Set_5a.
+  minimum_active_non_rrna_strict:
+    value: 5000000
+    evidence_label: Project-selected sensitivity threshold
+    rationale: Coincides with Set_2b/Set_5b strict sensitivity.
+  insufficient_data_floor:
+    value: 100000
+    evidence_label: Unvalidated heuristic
+    rationale: Empirical floor below which even marker QC cannot stabilize.
+  scenario_counts:
+    Set_5a_combined_conservative_rrna90:
+      description: 'Primary candidate: excl missing NCBI, >90% rRNA/<3M, sex-flagged, and near-duplicate'
+      n_donors: 7
+      n_samples_ncbi_included: 48
+      n_samples_geo_defined: 48
+      n_nawm_samples: 17
+      n_focal_samples: 31
+      single_sample_state_donors:
+      - MS4
+      - MS9
+      incomplete_donors: []
+      by_donor:
+        MS1:
+          NAWM: 3
+          Focal_Lesion: 2
+          total: 5
+        MS3:
+          NAWM: 3
+          Focal_Lesion: 3
+          total: 6
+        MS4:
+          NAWM: 1
+          Focal_Lesion: 6
+          total: 7
+        MS5:
+          NAWM: 4
+          Focal_Lesion: 2
+          total: 6
+        MS6:
+          NAWM: 2
+          Focal_Lesion: 8
+          total: 10
+        MS8:
+          NAWM: 3
+          Focal_Lesion: 4
+          total: 7
+        MS9:
+          NAWM: 1
+          Focal_Lesion: 6
+          total: 7
+    Set_5b_combined_conservative_rrna50:
+      description: 'Strict technical sensitivity: Set_5a plus >50% rRNA/<5M exclusions'
+      n_donors: 7
+      n_samples_ncbi_included: 44
+      n_samples_geo_defined: 44
+      n_nawm_samples: 17
+      n_focal_samples: 27
+      single_sample_state_donors:
+      - MS1
+      - MS4
+      - MS9
+      incomplete_donors: []
+      by_donor:
+        MS1:
+          NAWM: 3
+          Focal_Lesion: 1
+          total: 4
+        MS3:
+          NAWM: 3
+          Focal_Lesion: 3
+          total: 6
+        MS4:
+          NAWM: 1
+          Focal_Lesion: 5
+          total: 6
+        MS5:
+          NAWM: 4
+          Focal_Lesion: 2
+          total: 6
+        MS6:
+          NAWM: 2
+          Focal_Lesion: 7
+          total: 9
+        MS8:
+          NAWM: 3
+          Focal_Lesion: 4
+          total: 7
+        MS9:
+          NAWM: 1
+          Focal_Lesion: 5
+          total: 6
+    Set_1_all_paired_flags_retained:
+      description: All-flags-retained NCBI sensitivity (58 NCBI-present samples; GSM4114316 omitted)
+      n_donors: 7
+      n_samples_ncbi_included: 58
+      n_samples_geo_defined: 59
+      n_nawm_samples: 21
+      n_focal_samples: 37
+      single_sample_state_donors:
+      - MS9
+      incomplete_donors: []
+      by_donor:
+        MS1:
+          NAWM: 3
+          Focal_Lesion: 3
+          total: 6
+        MS3:
+          NAWM: 5
+          Focal_Lesion: 4
+          total: 9
+        MS4:
+          NAWM: 2
+          Focal_Lesion: 7
+          total: 9
+        MS5:
+          NAWM: 4
+          Focal_Lesion: 2
+          total: 6
+        MS6:
+          NAWM: 2
+          Focal_Lesion: 9
+          total: 11
+        MS8:
+          NAWM: 4
+          Focal_Lesion: 5
+          total: 9
+        MS9:
+          NAWM: 1
+          Focal_Lesion: 7
+          total: 8
+    Set_2a_strict_tech_rrna90_or_lt3m:
+      description: 'Technical-only sensitivity: excl missing NCBI, >90% rRNA, or <3M active non-rRNA'
+      n_donors: 7
+      n_samples_ncbi_included: 52
+      n_samples_geo_defined: 52
+      n_nawm_samples: 20
+      n_focal_samples: 32
+      single_sample_state_donors:
+      - MS9
+      incomplete_donors: []
+      by_donor:
+        MS1:
+          NAWM: 3
+          Focal_Lesion: 3
+          total: 6
+        MS3:
+          NAWM: 4
+          Focal_Lesion: 3
+          total: 7
+        MS4:
+          NAWM: 2
+          Focal_Lesion: 6
+          total: 8
+        MS5:
+          NAWM: 4
+          Focal_Lesion: 2
+          total: 6
+        MS6:
+          NAWM: 2
+          Focal_Lesion: 8
+          total: 10
+        MS8:
+          NAWM: 4
+          Focal_Lesion: 4
+          total: 8
+        MS9:
+          NAWM: 1
+          Focal_Lesion: 6
+          total: 7
+    Set_2b_strict_tech_rrna50_or_lt5m:
+      description: 'Strict technical-only sensitivity: excl missing NCBI, >50% rRNA, or <5M active non-rRNA'
+      n_donors: 7
+      n_samples_ncbi_included: 47
+      n_samples_geo_defined: 47
+      n_nawm_samples: 19
+      n_focal_samples: 28
+      single_sample_state_donors:
+      - MS4
+      - MS9
+      incomplete_donors: []
+      by_donor:
+        MS1:
+          NAWM: 3
+          Focal_Lesion: 2
+          total: 5
+        MS3:
+          NAWM: 4
+          Focal_Lesion: 3
+          total: 7
+        MS4:
+          NAWM: 1
+          Focal_Lesion: 5
+          total: 6
+        MS5:
+          NAWM: 4
+          Focal_Lesion: 2
+          total: 6
+        MS6:
+          NAWM: 2
+          Focal_Lesion: 7
+          total: 9
+        MS8:
+          NAWM: 4
+          Focal_Lesion: 4
+          total: 8
+        MS9:
+          NAWM: 1
+          Focal_Lesion: 5
+          total: 6
+    Set_3_identity_uncertainty_sensitivity:
+      description: 'Identity-only sensitivity: excl missing NCBI, sex_marker_discordant, and inconclusive'
+      n_donors: 7
+      n_samples_ncbi_included: 53
+      n_samples_geo_defined: 53
+      n_nawm_samples: 18
+      n_focal_samples: 35
+      single_sample_state_donors:
+      - MS4
+      - MS9
+      incomplete_donors: []
+      by_donor:
+        MS1:
+          NAWM: 3
+          Focal_Lesion: 3
+          total: 6
+        MS3:
+          NAWM: 4
+          Focal_Lesion: 3
+          total: 7
+        MS4:
+          NAWM: 1
+          Focal_Lesion: 7
+          total: 8
+        MS5:
+          NAWM: 4
+          Focal_Lesion: 2
+          total: 6
+        MS6:
+          NAWM: 2
+          Focal_Lesion: 9
+          total: 11
+        MS8:
+          NAWM: 3
+          Focal_Lesion: 5
+          total: 8
+        MS9:
+          NAWM: 1
+          Focal_Lesion: 6
+          total: 7
+    Set_4_near_duplicate_sensitivity:
+      description: 'Near-duplicate-only sensitivity: excl missing NCBI and MS1_Sample_76 (triplicate)'
+      n_donors: 7
+      n_samples_ncbi_included: 57
+      n_samples_geo_defined: 57
+      n_nawm_samples: 21
+      n_focal_samples: 36
+      single_sample_state_donors:
+      - MS9
+      incomplete_donors: []
+      by_donor:
+        MS1:
+          NAWM: 3
+          Focal_Lesion: 2
+          total: 5
+        MS3:
+          NAWM: 5
+          Focal_Lesion: 4
+          total: 9
+        MS4:
+          NAWM: 2
+          Focal_Lesion: 7
+          total: 9
+        MS5:
+          NAWM: 4
+          Focal_Lesion: 2
+          total: 6
+        MS6:
+          NAWM: 2
+          Focal_Lesion: 9
+          total: 11
+        MS8:
+          NAWM: 4
+          Focal_Lesion: 5
+          total: 9
+        MS9:
+          NAWM: 1
+          Focal_Lesion: 7
+          total: 8
+    lesion_stage_subsets:
+      Set_5a_excl_RL:
+        n_donors: 7
+        n_profiles: 14
+        n_samples_aggregated: 46
+        excluded_incomplete_donors: none
+      Set_5a_AL_CA_only:
+        n_donors: 6
+        n_profiles: 12
+        n_samples_aggregated: 37
+        excluded_incomplete_donors: MS9
+minimum_reporting_requirements:
+- gene_id
+- symbol
+- status
+- gene_type
+- ensembl_gene_id
+- ave_expr
+- log2_fc
+- se
+- ci95_low
+- ci95_high
+- test_stat
+- p_value
+- adj_p_value
+- direction
+- model_engine
+- scenario_id
+known_limitations:
+- Small donor count (n=7 progressive MS donors, df=6) limits power and generalizability.
+- MS4 (1 NAWM) and MS9 (1 NAWM) lack NAWM redundancy in Set_5a; MS1 has 1 focal in Set_5b.
+- Lesion-stage pooling combines AL/CA/IL/RL across unbalanced donor stage mixtures.
+- Potential Sample_1..63 vs 64..98 processing wave coincides partly with NAWM vs AL/IL.
+- Postmortem delay, incomplete treatment/clinical covariates, and no independent cohort.
+software_and_input_provenance:
+  python_and_r_versions:
+    biodiscovery_version: 0.1.0
+    python_version: 3.12.7
+    pandas_version: 2.3.3
+    scipy_version: 1.18.1
+    uv_lock_sha256: 6a6a6f056d9cb21e260b675b669bf5898fa2c7a795728cbc8f5c935108e0ba8d
+    renv_lock_sha256: 86909718746f13928d2bcb4384cddb443022b3b23a2880f25a918c0406e16387
+    r_session_info_relpath: data/interim/geo/GSE138614/bio-009/r_session_info.txt
+  source_sha256:
+    GSE138614_countMatrix.txt.gz: 30f430b7b4101dd6f363fd19f7d54835545cf1e67005e9a10a26453876e14095
+    GSE138614_raw_counts_GRCh38.p13_NCBI.tsv.gz: da4b4049f5fb821c934dc2f11689d4f35c3763d4bcdf66c1f9ea764d6d2cc0e0
+    Human.GRCh38.p13.annot.tsv.gz: a0b6ff49b0851334c709edbd52ae9c80ae998d66d9a30185de364ffb4a59efea
+    GSE138614_series_matrix.txt.gz: 03a462dcc10f8b8a4437b3751e094bf4334bc65cccc6ded4fe7630e954cf4fa5
+    GSE138614_family.soft.gz: 6759de97d11e24dc77addcd3b93d424a193226cf537abfd13c3551db0040050f

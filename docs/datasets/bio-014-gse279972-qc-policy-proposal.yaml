@@ -1,0 +1,546 @@
+policy_version: 0.1.0-proposal
+ticket: BIO-014
+dataset_accession: GSE279972
+status: proposed_inactive_pending_owner_approval
+activated: false
+consumable_by_pipeline: false
+requires_owner_signoff_before_activation: true
+authored_date: "2026-12-21"
+companion_audit_report: docs/datasets/bio-014-gse279972-metadata-qc-audit.md
+companion_sample_reconciliation_csv: docs/datasets/bio-014-gse279972-sample-reconciliation.csv
+
+provenance_and_independence:
+  study_citation: "van der Vliet et al. (2026), Nature Neuroscience; DOI: 10.1038/s41593-026-02302-3; PMID: 42168651; PMCID: PMC13337515"
+  biobank: "Netherlands Brain Bank (NBB), Amsterdam, Project 1327"
+  bioproject_sra: PRJNA1175643
+  platform: "GPL24676 (Illumina NovaSeq 6000, paired-end 2 x 151 bp)"
+  related_omics_accessions:
+    proteomics_pride: PXD056856
+    abpp_pride: PXD056899
+    zenodo_processed_archive: "10.5281/zenodo.17735822"
+  ukmstb_independence:
+    classification: ukms_tb_independent_biobank_and_donors
+    overlapping_donors_with_ukmstb_project_cohorts: 0
+    eligible_donors_vs_ukmstb: "38/38 (28 SPMS, 10 CTRL)"
+    checked_against:
+      - GSE138614
+      - GSE279181
+      - GSE279180
+    evidence_label: Literature-supported
+  gse283092_nbb_overlap:
+    classification: unresolved
+    co_replication_prohibited_until_crosswalk: true
+    rationale: "Both datasets derive from NBB with anonymized IDs and overlapping co-authors; do not treat GSE279972 and GSE283092 as independent replications of one another."
+    evidence_label: Dataset-derived descriptive flag
+  cohort_counts_pre_acquisition:
+    moesm8_rows: 110
+    geo_gsm_samples: 109
+    sra_experiments_srx: 109
+    sra_runs_srr: 138
+    sra_run_distribution:
+      one_run_gsms: 82
+      two_run_gsms: 25
+      three_run_gsms: 2
+      three_run_gsm_ids:
+        - GSM8584374
+        - GSM8584389
+    unsubmitted_moesm8_only_row:
+      unifying_code: "ID - 106"
+      sample_rnaseq: "DV044 - 110"
+      donor_id: MS01
+      tissue_block_id: NHB48
+      lesion_type_9: "2.3"
+      sample_proteomics: "DV040 - 111"
+      sample_abpp: "DV039 - 111"
+      gs_id: null
+      rqn: null
+      rna_conc_ng_ul: null
+      sample_for_each_analysis: 0
+      status: EXCL_UNSUBMITTED_GEO
+    publication_table1_rnaseq_samples: 105
+    publication_table1_omitted_count: 4
+    publication_table1_omitted_criterion: "HTSeq assigned library size < 2,000,000 (MOESM1_ESM.pdf p. 22; MOESM2_ESM.pdf p. 2)"
+    publication_table1_omitted_classes:
+      IL_type_4: "8/7 GEO -> 6/6 Table 1 (-2 samples, -1 donor; 1 must be from MS12, 1 from a single-IL donor)"
+      RL_type_6: "14/10 GEO -> 12/9 Table 1 (-2 samples, -1 donor; 1 must be from a 2-RL donor, 1 from a 1-RL donor)"
+    publication_table1_exact_omitted_sample_ids_resolved: false
+    unique_donors: 38
+    ms_donors: 28
+    ms_clinical_subtype: "100% clinician-confirmed SPMS (cohort-level criterion; 0 PPMS, 0 RRMS)"
+    control_donors: 10
+    unique_tissue_blocks: 52
+    blocks_spanning_multiple_donors: 0
+    control_minus_ms_age_gap_years: 18.55
+    control_minus_ms_storage_gap_years: 7.32
+  source_count_availability:
+    ncbi_automated_grch38_p13_counts_http_status: 404
+    author_raw_tar: "GSE279972_RAW.tar (43.4 MB; 109 HTSeq *.count.txt.gz files)"
+    raw_reads_bioproject: PRJNA1175643
+    evidence_label: Dataset-derived descriptive flag
+
+source_matrix_and_annotation:
+  primary_count_archive:
+    value: GSE279972_RAW.tar
+    format: "109 per-sample HTSeq v2.0.2 count files (*.count.txt.gz), GRCh38.p13 Ensembl features (61,541 reported in MOESM1 p. 22)"
+    status: pending_acquisition_in_bio_015
+    evidence_label: Dataset-derived descriptive flag
+    rationale: "Official NCBI automated RNA-seq counts return HTTP 404; author HTSeq count files are the primary processed matrix available without FASTQ realignment."
+  author_igv_filter_policy:
+    exclude_ig_variable_genes_in_primary: false
+    run_igv_excluded_sensitivity: true
+    evidence_label: Project-selected sensitivity threshold
+    rationale: "Authors excluded Ig variable regions in published DE; retaining raw HTSeq IgV counts (if present) is essential to test BIO-012 P01/P03 IGHV*/IGKV* loci, with an IgV-excluded sensitivity matching the publication."
+  low_expression_filter:
+    value: "edgeR::filterByExpr(design=model_matrix, design_aware=True) after non-rRNA feature filtering"
+    evidence_label: Literature-supported
+    rationale: "Aligns with BIO-009/BIO-010 pipeline discipline and avoids the authors' unblocked cpmbygroup(>2) filter."
+
+phase_1_post_acquisition_verification_gates:
+  mandatory_before_any_de_or_enrichment: true
+  gates:
+    - gate_id: count_matrix_ingestion_and_library_size_gate
+      description: "Ingest all 109 HTSeq *.count.txt.gz files from GSE279972_RAW.tar; compute assigned non-rRNA counts and total library sizes; verify exact 4 samples with < 2,000,000 counts and reconcile against Table 1 (-2 IL, -2 RL); flag samples < 3,000,000 active non-rRNA counts or > 90% rRNA (mirroring GSE138614 governance audit)."
+      thresholds:
+        author_reported_library_size_floor: 2000000
+        bio_project_primary_non_rrna_floor_check: 3000000
+        bio_project_extreme_rrna_flag_pct: 90.0
+      evidence_label: Dataset-derived descriptive flag
+    - gate_id: chemistry_and_biotype_verification_gate
+      description: "Quantify rRNA, protein_coding, lncRNA, mitochondrial (MT-), IGV, IGC, and pseudogene read fractions to empirically distinguish rRNA-depleted total RNA-seq from poly-A selection; verify exact HTSeq -s strandedness compatibility and presence of BIO-012 bulk-only features (LINC01094, LINC01088, IGHGP, NIPAL3, PRPF6, PUF60, SNRNP70) and IGHV*/IGKV* loci."
+      evidence_label: Dataset-derived descriptive flag
+    - gate_id: sex_concordance_and_identity_gate
+      description: "Audit XIST/TSIX versus specific non-PAR chrY panel (DDX3Y, KDM5D, RPS4Y1, USP9Y, UTY, ZFY; isolating X-gametologs NLGN4Y/PCDH11Y) against MOESM8 sex labels (56 m, 53 f samples; 14 m / 14 f MS, 5 m / 5 f CTRL). Never silently reassign discordant samples."
+      diagnostic_panel:
+        x_inactivation: [XIST, TSIX]
+        specific_non_par_y: [DDX3Y, KDM5D, RPS4Y1, USP9Y, UTY, ZFY]
+        supporting_x_homolog_y: [NLGN4Y, PCDH11Y]
+      action_on_discordance: exclude_pending_investigation_never_reassign
+      evidence_label: Literature-supported
+    - gate_id: duplicate_and_batch_audit_gate
+      description: "Compute pairwise expression correlation matrix across all 109 libraries to screen for unintended technical duplicates/swaps; run PCA/MDS colored by inferred_genomescan_batch (105379-001 [99] vs. 105379-002 [10]), RQN, tissue block, and sex; screen the 8 Ventricle==1 samples for ependymal/choroid markers (FOXJ1, TTR, DNAH*)."
+      inferred_batches:
+        "105379-001": 99
+        "105379-002": 10
+      cross_batch_split_donors: [MS07, MS19, MS20, MS27, MS28]
+      periventricular_ventricle_1_gsms:
+        - GSM8584367
+        - GSM8584383
+        - GSM8584401
+        - GSM8584408
+        - GSM8584414
+        - GSM8584422
+        - GSM8584442
+        - GSM8584451
+      evidence_label: Dataset-derived descriptive flag
+
+primary_eligibility_and_rqn_policy:
+  rqn_primary_hard_cutoff: null
+  no_universal_rqn_threshold_statement: "No universal RQN exclusion threshold is imposed pre-acquisition. All 9 RQN < 3.0 samples have 30.11M-46.25M raw paired-end SRA spots and remain eligible pending post-acquisition count/rRNA/sex QC, with RQN evaluated as a covariate and via tiered exclusion sensitivities (S1-S4)."
+  evidence_label: Literature-supported
+  primary_eligibility_rule:
+    rule: "Retain GEO samples passing post-acquisition count library size (>= 2M assigned / >= 3M active non-rRNA check), rRNA (< 90% flag), sex concordance, and non-duplicate gates; require donor pairing (>= 1 retained sample in each contrasted tissue state) for paired arms."
+    evidence_label: Project-selected sensitivity threshold
+  low_rqn_samples_under_3_0:
+    count: 9
+    all_in_primary_focal_vs_plwm_cohort: true
+    summary_stats_all_109_geo:
+      mean: 6.71
+      median: 7.00
+      min: 1.9
+      max: 9.9
+      lt_3_0: 9
+      lt_4_0: 15
+      lt_5_0: 25
+    samples:
+      - gsm_accession: GSM8584370
+        unifying_code: "ID - 005"
+        gs_id: "105379-001-005"
+        donor_id: MS04
+        block_id: NHB03
+        lesion_type_9: "6"
+        rqn: 1.9
+        rna_conc_ng_ul: 14.0677
+        sra_total_spots: 35141221
+        ventricle_flag: 0
+        sample_for_each_analysis: 1
+        in_primary_focal_vs_plwm: true
+        donor_pair_impact_if_excluded: "Removes MS04 sole focal sample; drops MS04 from Focal+PLWM and RL+PLWM."
+      - gsm_accession: GSM8584371
+        unifying_code: "ID - 006"
+        gs_id: "105379-001-006"
+        donor_id: MS04
+        block_id: NHB03
+        lesion_type_9: PLWM
+        rqn: 2.8
+        rna_conc_ng_ul: 9.167
+        sra_total_spots: 34409626
+        ventricle_flag: 0
+        sample_for_each_analysis: 1
+        in_primary_focal_vs_plwm: true
+        donor_pair_impact_if_excluded: "Removes MS04 sole PLWM sample; drops MS04 completely from cohort at RQN >= 3.0."
+      - gsm_accession: GSM8584376
+        unifying_code: "ID - 012"
+        gs_id: "105379-001-012"
+        donor_id: MS11
+        block_id: NHB06
+        lesion_type_9: "6"
+        rqn: 2.6
+        rna_conc_ng_ul: 2.2328
+        sra_total_spots: 41502013
+        ventricle_flag: 0
+        sample_for_each_analysis: 1
+        in_primary_focal_vs_plwm: true
+        donor_pair_impact_if_excluded: "Removes MS11 sole focal sample; drops MS11 from Focal+PLWM and RL+PLWM."
+      - gsm_accession: GSM8584408
+        unifying_code: "ID - 046"
+        gs_id: "105379-001-046"
+        donor_id: MS21
+        block_id: NHB21
+        lesion_type_9: "3.1_3.2"
+        rqn: 2.3
+        rna_conc_ng_ul: 18.7319
+        sra_total_spots: 39136516
+        ventricle_flag: 1
+        sample_for_each_analysis: 1
+        in_primary_focal_vs_plwm: true
+        donor_pair_impact_if_excluded: "MS21 retains ID-048 (3.1_3.2, RQN 3.7) and ID-047 (PLWM, RQN 4.4); loses pairing only at RQN >= 4.0."
+      - gsm_accession: GSM8584424
+        unifying_code: "ID - 064"
+        gs_id: "105379-001-064"
+        donor_id: MS28
+        block_id: NHB30.1
+        lesion_type_9: "3.1_3.2"
+        rqn: 2.1
+        rna_conc_ng_ul: 2.107
+        sra_total_spots: 40942024
+        ventricle_flag: 0
+        sample_for_each_analysis: 1
+        in_primary_focal_vs_plwm: true
+        donor_pair_impact_if_excluded: "Removes MS28 sole ML (3.1_3.2); remaining focal ID-062 (IL, RQN 5.1) has conc=0.1507 ng/uL (compound drop risk in S6)."
+      - gsm_accession: GSM8584425
+        unifying_code: "ID - 066"
+        gs_id: "105379-001-066"
+        donor_id: MS27
+        block_id: NHB31
+        lesion_type_9: "2.3"
+        rqn: 2.9
+        rna_conc_ng_ul: 6.2909
+        sra_total_spots: 46249651
+        ventricle_flag: 0
+        sample_for_each_analysis: 1
+        in_primary_focal_vs_plwm: true
+        donor_pair_impact_if_excluded: "Removes MS27 sole AL (2.3) in batch 001; MS27 retains batch-002 ID-065/067/069."
+      - gsm_accession: GSM8584474
+        unifying_code: "ID - 068"
+        gs_id: "105379-002-009"
+        donor_id: MS27
+        block_id: NHB32
+        lesion_type_9: "3.3"
+        rqn: 2.1
+        rna_conc_ng_ul: 56.0925
+        sra_total_spots: 39161884
+        ventricle_flag: 0
+        sample_for_each_analysis: 1
+        in_primary_focal_vs_plwm: true
+        donor_pair_impact_if_excluded: "MS27 retains ID-065 (3.3, RQN 3.3) and ID-067/069 (PLWM, RQN 5.0/3.4); loses pairing only at RQN >= 4.0."
+      - gsm_accession: GSM8584455
+        unifying_code: "ID - 099"
+        gs_id: "105379-001-099"
+        donor_id: MS12
+        block_id: NHB46
+        lesion_type_9: PLWM
+        rqn: 2.8
+        rna_conc_ng_ul: 1.8796
+        sra_total_spots: 30108305
+        ventricle_flag: 0
+        sample_for_each_analysis: 1
+        in_primary_focal_vs_plwm: true
+        donor_pair_impact_if_excluded: "MS12 retains ID-095 (PLWM, RQN 4.2, Ventricle=1); loses pairing only at RQN >= 5.0."
+      - gsm_accession: GSM8584456
+        unifying_code: "ID - 100"
+        gs_id: "105379-001-100"
+        donor_id: MS12
+        block_id: NHB46
+        lesion_type_9: "4"
+        rqn: 2.6
+        rna_conc_ng_ul: 3.4706
+        sra_total_spots: 41147814
+        ventricle_flag: 0
+        sample_for_each_analysis: 0
+        in_primary_focal_vs_plwm: true
+        donor_pair_impact_if_excluded: "MS12 retains ID-097 (IL, RQN 4.9), ID-096 (RL, RQN 4.3), ID-098 (RL, RQN 8.0)."
+
+donor_pair_preservation_and_incomplete_pair_rules:
+  require_complete_donor_pair_for_paired_contrasts: true
+  allow_cross_donor_imputation: false
+  always_incomplete_in_focal_vs_plwm:
+    - donor_id: MS14
+      gsm_accession: GSM8584380
+      unifying_code: "ID - 016"
+      tissue_state: NAWM_only
+    - donor_id: MS24
+      gsm_accession: GSM8584462
+      unifying_code: "ID - 107"
+      tissue_state: NAWM_only
+  donor_pair_preservation_rule: "A donor remains in a paired contrast iff >= 1 QC-passing sample exists in BOTH contrasted tissue states; if an exclusion removes a donor's sole sample for one state, exclude the entire donor pair from that contrast and log EXCL_INCOMPLETE_DONOR_PAIR."
+  evidence_label: Literature-supported
+  exclusion_reason_codes:
+    EXCL_UNSUBMITTED_GEO: "Present in MOESM8 metadata only; absent from GEO/SRA (ID - 106)."
+    EXCL_LIBSIZE_LT_2M: "Post-acquisition HTSeq assigned library size < 2,000,000 (matches publication rule)."
+    EXCL_EXTREME_RRNA: "Post-acquisition catastrophic rRNA fraction (> 90% flag, subject to Phase 1 inspection)."
+    EXCL_SEX_DISCORDANT: "Post-acquisition XIST/TSIX vs. non-PAR Y-panel mismatch against documented donor sex."
+    EXCL_DUPLICATE_LIBRARY: "Post-acquisition near-duplicate expression profile indicating probable sample swap/duplication."
+    EXCL_INCOMPLETE_DONOR_PAIR: "Donor lacks >= 1 QC-passing sample in one required tissue state of a paired contrast."
+    SENS_RQN_LT_2_0: "Sensitivity exclusion for RQN < 2.0 (S1)."
+    SENS_RQN_LT_3_0: "Sensitivity exclusion for RQN < 3.0 (S2)."
+    SENS_RQN_LT_4_0: "Sensitivity exclusion for RQN < 4.0 (S3)."
+    SENS_RQN_LT_5_0: "Sensitivity exclusion for RQN < 5.0 (S4)."
+    SENS_LOW_RNA_CONC_LT_1_0: "Sensitivity exclusion for RNA concentration < 1.0 ng/uL (S5/S6)."
+    SENS_CROSS_BATCH_PAIR: "Sensitivity restriction excluding minority-batch or cross-batch donor pairs (S7a/S7b/S8)."
+    SENS_PERIVENTRICULAR: "Sensitivity exclusion for Ventricle == 1 samples (S9)."
+
+qc_scenarios_pre_acquisition_accounting:
+  note: "Pre-acquisition counts computed strictly from metadata (GEO + SRA + MOESM8); exact post-acquisition counts will update after the 4 < 2M library-size exclusions are resolved."
+  scenarios:
+    S0_All_GEO_109:
+      role: primary_pre_acquisition_baseline
+      rule: "All 109 GEO GSMs retained pending post-acquisition count/rRNA/sex gates"
+      total_samples: 109
+      excluded_samples: 0
+      total_donors: 38
+      ms_donors: 28
+      control_donors: 10
+      paired_focal_vs_plwm_donors: 26
+      paired_focal_samples: 57
+      paired_plwm_samples: 34
+      paired_total_samples: 91
+      dropped_paired_donors: []
+      stage_paired_with_plwm: {AL: 13, ML: 15, AL_plus_ML: 21, IL: 7, RL: 10}
+      paired_focal_vs_nawm_donors: 6
+      evidence_label: Dataset-derived descriptive flag
+    S1_RQN_ge_2_0:
+      role: sensitivity_rqn_extreme
+      rule: "RQN >= 2.0 (excludes ID - 005)"
+      total_samples: 108
+      excluded_samples: 1
+      total_donors: 38
+      ms_donors: 28
+      control_donors: 10
+      paired_focal_vs_plwm_donors: 25
+      paired_focal_samples: 56
+      paired_plwm_samples: 33
+      paired_total_samples: 89
+      dropped_paired_donors: [MS04]
+      stage_paired_with_plwm: {AL: 13, ML: 15, AL_plus_ML: 21, IL: 7, RL: 9}
+      paired_focal_vs_nawm_donors: 6
+      evidence_label: Unvalidated heuristic
+    S2_RQN_ge_3_0:
+      role: sensitivity_rqn_3
+      rule: "RQN >= 3.0 (excludes all 9 low-RQN samples)"
+      total_samples: 100
+      excluded_samples: 9
+      total_donors: 37
+      ms_donors: 27
+      control_donors: 10
+      paired_focal_vs_plwm_donors: 24
+      paired_focal_samples: 50
+      paired_plwm_samples: 31
+      paired_total_samples: 81
+      dropped_paired_donors: [MS04, MS11]
+      stage_paired_with_plwm: {AL: 12, ML: 14, AL_plus_ML: 20, IL: 7, RL: 8}
+      paired_focal_vs_nawm_donors: 6
+      evidence_label: Project-selected sensitivity threshold
+    S3_RQN_ge_4_0:
+      role: sensitivity_rqn_4
+      rule: "RQN >= 4.0"
+      total_samples: 94
+      excluded_samples: 15
+      total_donors: 37
+      ms_donors: 27
+      control_donors: 10
+      paired_focal_vs_plwm_donors: 22
+      paired_focal_samples: 46
+      paired_plwm_samples: 28
+      paired_total_samples: 74
+      dropped_paired_donors: [MS04, MS11, MS21, MS27]
+      stage_paired_with_plwm: {AL: 12, ML: 11, AL_plus_ML: 18, IL: 7, RL: 8}
+      paired_focal_vs_nawm_donors: 4
+      evidence_label: Project-selected sensitivity threshold
+    S4_RQN_ge_5_0:
+      role: sensitivity_rqn_5_stress_test
+      rule: "RQN >= 5.0"
+      total_samples: 84
+      excluded_samples: 25
+      total_donors: 35
+      ms_donors: 26
+      control_donors: 9
+      paired_focal_vs_plwm_donors: 19
+      paired_focal_samples: 39
+      paired_plwm_samples: 25
+      paired_total_samples: 64
+      dropped_paired_donors: [MS04, MS11, MS12, MS21, MS25, MS27, MS28]
+      stage_paired_with_plwm: {AL: 11, ML: 10, AL_plus_ML: 17, IL: 4, RL: 7}
+      paired_focal_vs_nawm_donors: 4
+      evidence_label: Project-selected sensitivity threshold
+    S5_RNA_conc_ge_1_0:
+      role: sensitivity_low_rna_conc
+      rule: "RNA_conc >= 1.0 ng/uL"
+      total_samples: 103
+      excluded_samples: 6
+      total_donors: 37
+      ms_donors: 28
+      control_donors: 9
+      paired_focal_vs_plwm_donors: 26
+      paired_focal_samples: 52
+      paired_plwm_samples: 34
+      paired_total_samples: 86
+      dropped_paired_donors: []
+      stage_paired_with_plwm: {AL: 13, ML: 15, AL_plus_ML: 21, IL: 5, RL: 8}
+      paired_focal_vs_nawm_donors: 6
+      evidence_label: Unvalidated heuristic
+    S6_RQN_ge_3_0_AND_conc_ge_1_0:
+      role: sensitivity_combined_rqn_and_conc
+      rule: "RQN >= 3.0 AND RNA_conc >= 1.0 ng/uL (captures MS28 compound risk via ID-064 + ID-062)"
+      total_samples: 94
+      excluded_samples: 15
+      total_donors: 36
+      ms_donors: 27
+      control_donors: 9
+      paired_focal_vs_plwm_donors: 23
+      paired_focal_samples: 45
+      paired_plwm_samples: 30
+      paired_total_samples: 75
+      dropped_paired_donors: [MS04, MS11, MS28]
+      stage_paired_with_plwm: {AL: 12, ML: 14, AL_plus_ML: 20, IL: 5, RL: 6}
+      paired_focal_vs_nawm_donors: 5
+      evidence_label: Project-selected sensitivity threshold
+    S7a_Within_Batch_Dominant_Per_Donor:
+      role: sensitivity_batch_matched_dominant
+      rule: "Retain batch 105379-002 for MS27 and batch 105379-001 for all other donors (excludes CT01/CT02 as single-batch 002 controls)"
+      total_samples: 102
+      excluded_samples: 7
+      total_donors: 36
+      ms_donors: 28
+      control_donors: 8
+      paired_focal_vs_plwm_donors: 24
+      paired_focal_samples: 53
+      paired_plwm_samples: 32
+      paired_total_samples: 85
+      dropped_paired_donors: [MS07, MS20]
+      stage_paired_with_plwm: {AL: 11, ML: 15, AL_plus_ML: 20, IL: 6, RL: 9}
+      paired_focal_vs_nawm_donors: 4
+      evidence_label: Dataset-derived descriptive flag
+    S7b_Drop_All_Cross_Batch_Donors:
+      role: sensitivity_single_batch_donors_only
+      rule: "Exclude all 5 cross-batch donors (MS07, MS19, MS20, MS27, MS28); retains CT01/CT02"
+      total_samples: 87
+      excluded_samples: 22
+      total_donors: 33
+      ms_donors: 23
+      control_donors: 10
+      paired_focal_vs_plwm_donors: 21
+      paired_focal_samples: 45
+      paired_plwm_samples: 26
+      paired_total_samples: 71
+      dropped_paired_donors: [MS07, MS19, MS20, MS27, MS28]
+      stage_paired_with_plwm: {AL: 10, ML: 12, AL_plus_ML: 17, IL: 5, RL: 9}
+      paired_focal_vs_nawm_donors: 4
+      evidence_label: Dataset-derived descriptive flag
+    S8_Batch_001_Only:
+      role: sensitivity_single_batch_001
+      rule: "Retain inferred GenomeScan batch 105379-001 only"
+      total_samples: 99
+      excluded_samples: 10
+      total_donors: 36
+      ms_donors: 28
+      control_donors: 8
+      paired_focal_vs_plwm_donors: 23
+      paired_focal_samples: 51
+      paired_plwm_samples: 30
+      paired_total_samples: 81
+      dropped_paired_donors: [MS07, MS20, MS27]
+      stage_paired_with_plwm: {AL: 11, ML: 14, AL_plus_ML: 19, IL: 6, RL: 9}
+      paired_focal_vs_nawm_donors: 4
+      evidence_label: Dataset-derived descriptive flag
+    S9_Non_Periventricular_Ventricle_0:
+      role: sensitivity_exclude_periventricular
+      rule: "Exclude the 8 samples with Ventricle == 1"
+      total_samples: 101
+      excluded_samples: 8
+      total_donors: 38
+      ms_donors: 28
+      control_donors: 10
+      paired_focal_vs_plwm_donors: 26
+      paired_focal_samples: 50
+      paired_plwm_samples: 33
+      paired_total_samples: 83
+      dropped_paired_donors: []
+      stage_paired_with_plwm: {AL: 13, ML: 15, AL_plus_ML: 21, IL: 6, RL: 9}
+      paired_focal_vs_nawm_donors: 6
+      evidence_label: Dataset-derived descriptive flag
+    S10_Sample_For_Each_Analysis_1:
+      role: audit_reference_only_not_rnaseq_qc
+      rule: "MOESM8 Sample for each analysis == 1 (multi-omics intersection flag, NOT RNA-seq QC exclusion)"
+      total_samples: 93
+      excluded_samples: 16
+      total_donors: 37
+      ms_donors: 27
+      control_donors: 10
+      paired_focal_vs_plwm_donors: 24
+      paired_focal_samples: 43
+      paired_plwm_samples: 31
+      paired_total_samples: 74
+      dropped_paired_donors: [MS09, MS10]
+      stage_paired_with_plwm: {AL: 9, ML: 14, AL_plus_ML: 19, IL: 4, RL: 9}
+      paired_focal_vs_nawm_donors: 6
+      evidence_label: Dataset-derived descriptive flag
+
+primary_and_secondary_estimands_and_modeling:
+  independent_unit: donor_id
+  prohibit_unblocked_sample_level_de: true
+  primary_contrast:
+    name: Focal_Lesion_Pooled_vs_PLWM
+    paired_donors_s0: 26
+    same_block_paired_donors_s0: 26
+    samples_s0: "91 (57 Focal + 34 PLWM)"
+    pooled_focal_categories: ["2.1_2.2 (AL nonfoamy)", "2.3 (AL foamy)", "3.1_3.2 (ML nonfoamy)", "3.3 (ML foamy)", "4 (IL)", "6 (RL)"]
+    reference_definition: "PLWM = WM adjacent to lesion border; caveat: 5/34 foamy, 14/34 non_foamy, 15/34 blank microglia morphology (potential inflammatory spillover attenuation vs. distant NAWM)."
+    multi_sample_aggregation_primary: "Donor-level pseudobulk sum per (donor_id, condition); model: ~ 0 + condition + donor_id (voomLmFit + eBayes(robust=TRUE)); df = 25 (at N=26)."
+    co_primary_sensitivity_models:
+      - "Equal-sample weighting (EW): average normalized logCPM per (donor_id, condition) to prevent high-multiplicity donors (MS19, MS02, MS05, MS12, MS15) from dominating."
+      - "Sample-level mixed model: ~ 0 + condition + RQN + inferred_batch + (1 | donor_id) via duplicateCorrelation (captures within-donor RQN and cross-batch variation lost by raw pseudobulk)."
+      - "Leave-one-donor-out (LODO) sign/FDR stability."
+      - "Optional block-level pairing sensitivity for same-block pairs."
+    evidence_label: Literature-supported
+  mandatory_stage_stratified_sub_analyses:
+    rule: "Never present pooled Focal vs. PLWM as evidence that AL, ML, IL, and RL behave identically."
+    contrasts_s0:
+      AL_vs_PLWM: {paired_donors: 13}
+      ML_vs_PLWM: {paired_donors: 15}
+      AL_plus_ML_vs_PLWM: {paired_donors: 21}
+      IL_vs_PLWM: {paired_donors: 7}
+      RL_vs_PLWM: {paired_donors: 10}
+      Foamy_AL_ML_vs_PLWM: {paired_donors: 10}
+      Nonfoamy_AL_ML_vs_PLWM: {paired_donors: 14}
+  exploratory_bridge_contrast:
+    name: Focal_Lesion_Pooled_vs_NAWM
+    paired_donors_s0: 6
+    paired_donor_ids: [MS08, MS15, MS19, MS21, MS23, MS28]
+    within_batch_001_donors: 4
+    cross_batch_nawm_donors: [MS19, MS28]
+    role: "Exploratory reference-tissue bridge to GSE138614 (Focal vs. NAWM); underpowered & batch-sensitive for MS19/MS28."
+  secondary_age_confounded_contrast:
+    name: MS_WM_vs_CWM
+    ms_donors: 28
+    control_donors: 10
+    age_gap_years: 18.55
+    storage_gap_years: 7.32
+    role: "Strictly secondary exploratory due to severe non-removable Control-MS age & storage confounding."
+
+owner_approval_gates:
+  - "G1: Approve proceeding to BIO-015 acquisition of GSE279972_RAW.tar (43.4 MB) only — deferring raw SRA FASTQs and Zenodo archives."
+  - "G2: Confirm Phase 1 post-acquisition verification gates (reconciling 4 < 2M samples, rRNA%/biotype chemistry check, HTSeq strandedness, IgV retention, sex concordance, batch/Ventricle PCA)."
+  - "G3: Approve retaining low-RQN samples in primary eligibility (no universal RQN cutoff) with mandatory S1-S4/S6 sensitivities, OR select a stricter cutoff."
+  - "G4: Confirm Primary Estimand = Focal_Lesion_Pooled vs. PLWM (N=26 S0, donor pseudobulk + EW + sample-level RQN/batch sensitivity) with mandatory stage-stratified AL/ML/IL/RL and foamy/nonfoamy reporting."
+  - "G5: Approve keeping IgV genes in the primary external-test matrix (with IgV-excluded sensitivity matching van der Vliet et al.) and pre-locking the frozen BIO-010/012 gene-program definitions before inspecting GSE279972 expression."
+  - "G6: Confirm GSE283092 remains ineligible as an independent co-replication of GSE279972 until an NBB donor crosswalk resolves overlap."
